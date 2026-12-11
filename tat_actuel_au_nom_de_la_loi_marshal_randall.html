@@ -1,0 +1,2785 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Au Nom de la Loi — Marshal Randall (Red Dead Online)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,600&family=Rye&family=Smokum&family=Special+Elite&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1c1917;
+            color: #1c1917;
+        }
+        /* Fonte d'affiche western façon générique de début « Au nom de la loi » (Wanted: Dead or Alive) */
+        .font-western {
+            font-family: 'Smokum', Georgia, serif;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .western-title-outlined {
+            color: #ffffff;
+            -webkit-text-stroke: 2px #1c1917;
+            paint-order: stroke fill;
+            text-shadow:
+                -1.5px -1.5px 0 #1c1917,
+                 1.5px -1.5px 0 #1c1917,
+                -1.5px  1.5px 0 #1c1917,
+                 1.5px  1.5px 0 #1c1917,
+                 0px    3px   0 #1c1917,
+                 0px    5px   10px rgba(28, 25, 23, 0.35);
+        }
+        .font-serif-editorial {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+        }
+        .font-western-bold {
+            font-family: 'Smokum', Georgia, serif;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        /* Texture parchemin vieilli authentique */
+        .parchment-sheet {
+            background-color: #ebe2ce;
+            background-image:
+                radial-gradient(circle at 20% 15%, rgba(255, 250, 240, 0.7) 0%, transparent 55%),
+                radial-gradient(circle at 85% 85%, rgba(180, 155, 118, 0.35) 0%, transparent 60%),
+                linear-gradient(180deg, #f3ecdc 0%, #e5d8be 50%, #d8c7a8 100%);
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.75), inset 0 0 60px rgba(120, 92, 58, 0.22);
+        }
+        .ink-border {
+            border-color: rgba(68, 52, 36, 0.28);
+        }
+        .card-parchment {
+            background-color: rgba(250, 246, 238, 0.72);
+            border: 1px solid rgba(68, 52, 36, 0.24);
+        }
+        /* Style coupure de journal imprimé de 1899 */
+        .newspaper-shadow-wrap {
+            filter: drop-shadow(3px 5px 4px rgba(24, 18, 12, 0.48)) drop-shadow(10px 18px 22px rgba(24, 18, 12, 0.52));
+            transform: rotate(-1.25deg);
+        }
+        .newspaper-clipping {
+            position: relative;
+            background-color: #cfb47c;
+            background-image:
+                /* Auréoles de vieillissement, humidité et taches d'usage */
+                radial-gradient(ellipse at 14% 22%, rgba(133, 88, 36, 0.30) 0%, transparent 34%),
+                radial-gradient(ellipse at 86% 78%, rgba(120, 76, 30, 0.36) 0%, transparent 40%),
+                radial-gradient(circle at 72% 16%, rgba(145, 96, 40, 0.24) 0%, transparent 26%),
+                radial-gradient(circle at 28% 85%, rgba(112, 70, 28, 0.28) 0%, transparent 30%),
+                /* Teinte jaune papier journal oxydé et bords roussis */
+                radial-gradient(circle at 50% 50%, rgba(236, 214, 162, 0.52) 45%, rgba(146, 100, 44, 0.42) 100%),
+                /* Pliures marquées de journal plié dans une poche */
+                linear-gradient(90deg, transparent 48.8%, rgba(72, 50, 28, 0.24) 49.7%, rgba(250, 238, 206, 0.35) 50.3%, rgba(72, 50, 28, 0.16) 51%, transparent 52%),
+                linear-gradient(180deg, transparent 51.5%, rgba(72, 50, 28, 0.20) 52.3%, rgba(250, 238, 206, 0.3) 52.9%, transparent 54%),
+                linear-gradient(125deg, transparent 46%, rgba(85, 65, 42, 0.14) 49.5%, rgba(248, 236, 204, 0.25) 50.5%, transparent 54%),
+                /* Trame fibreuse du papier journal */
+                repeating-linear-gradient(0deg, rgba(60, 45, 30, 0.06) 0px, rgba(60, 45, 30, 0.06) 1px, transparent 1px, transparent 3px),
+                repeating-linear-gradient(90deg, rgba(60, 45, 30, 0.035) 0px, rgba(60, 45, 30, 0.035) 1px, transparent 1px, transparent 4px);
+            border: none;
+            clip-path: polygon(
+                0.4% 0.8%, 18% 0.1%, 37% 0.6%, 58% 0.0%, 79% 0.7%, 99.4% 0.2%,
+                99.9% 22%, 99.3% 47%, 100% 74%, 99.5% 99.1%,
+                81% 99.8%, 60% 99.2%, 39% 99.9%, 17% 99.3%, 0.3% 99.7%,
+                0.0% 76%, 0.6% 51%, 0.1% 26%
+            );
+            box-shadow: inset 0 0 50px rgba(96, 62, 24, 0.48), inset 0 0 14px rgba(68, 42, 16, 0.32);
+            color: #292118;
+        }
+        .newspaper-headline {
+            font-family: 'IM Fell English', Georgia, serif;
+            letter-spacing: 0.01em;
+            color: #261e16;
+            text-shadow: 0.4px 0.4px 0 rgba(41, 33, 24, 0.28);
+        }
+        .newspaper-masthead {
+            font-family: 'UnifrakturMaguntia', Georgia, serif;
+            letter-spacing: 0.03em;
+            color: #261e16;
+            text-shadow: 0.4px 0.4px 0 rgba(41, 33, 24, 0.25);
+        }
+        .newspaper-body {
+            font-family: 'IM Fell English', Georgia, serif;
+            color: #2b2218;
+            text-shadow: 0.25px 0.25px 0 rgba(43, 34, 24, 0.18);
+        }
+        .newspaper-photo-bw {
+            filter: grayscale(100%) sepia(68%) contrast(116%) brightness(90%) saturate(135%);
+        }
+        /* Tirage photo d'époque un peu plus naturel et légèrement patiné, sans excès */
+        .period-photo-mount {
+            background-color: #efe8d8;
+            background-image:
+                radial-gradient(circle at 24% 20%, rgba(255, 251, 242, 0.55) 0%, transparent 58%),
+                radial-gradient(circle at 82% 84%, rgba(164, 132, 84, 0.22) 0%, transparent 62%);
+            padding: 8px 8px 13px 8px;
+            border: 1px solid rgba(58, 42, 26, 0.36);
+            box-shadow:
+                inset 0 0 8px rgba(110, 82, 46, 0.14),
+                0 4px 12px rgba(24, 16, 8, 0.28);
+        }
+        .office-photo-natural {
+            filter: grayscale(100%) sepia(56%) contrast(106%) brightness(93%) saturate(120%);
+        }
+        /* Teinte papier journal d'époque légèrement plié pour la gravure Oncle Sam */
+        .uncle-sam-folded-paper {
+            filter: grayscale(100%) sepia(72%) contrast(114%) brightness(86%) saturate(135%);
+        }
+        /* Infobulle historique au survol / toucher dans l'article de journal */
+        .hist-gloss {
+            position: relative;
+            border-bottom: 1.5px dotted #78350f;
+            cursor: help;
+            font-weight: 600;
+        }
+        .hist-gloss::after {
+            content: attr(data-note);
+            position: absolute;
+            left: 50%;
+            bottom: calc(100% + 8px);
+            transform: translateX(-50%) translateY(4px);
+            width: max-content;
+            max-width: 260px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            background-color: #1c1917;
+            color: #fef3c7;
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 1.35;
+            text-align: left;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(217, 119, 6, 0.45);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.18s ease, transform 0.18s ease;
+            z-index: 9999;
+        }
+        .hist-gloss:hover::after,
+        .hist-gloss:focus::after {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-stone-900 text-stone-900 py-4 px-1 sm:py-8 sm:px-6 antialiased selection:bg-amber-900 selection:text-amber-50">
+
+    <!-- Conteneur principal façon affiche / registre du Marshal -->
+    <div class="max-w-6xl mx-auto parchment-sheet rounded-2xl border-2 border-amber-950/40">
+
+        <!-- Bandeau supérieur -->
+        <div class="bg-stone-950 text-amber-100/90 px-2 py-1 sm:px-8 sm:py-2.5 rounded-t-[14px] flex flex-col sm:flex-row flex-wrap items-center justify-center sm:justify-between text-center gap-0.5 sm:gap-2 text-[7.5px] sm:text-xs tracking-wide sm:tracking-widest uppercase border-b border-amber-900/50">
+            <span class="flex items-center justify-center gap-1 sm:gap-2 font-semibold text-amber-400 leading-tight">
+                <i class="fa-solid fa-star text-[7px] sm:text-xs"></i> Juridiction Fédérale • Dans les Cinq États <i class="fa-solid fa-star text-[7px] sm:text-xs"></i>
+            </span>
+            <span class="flex items-center justify-center gap-1 sm:gap-2 font-semibold text-stone-100 leading-tight">
+                <span class="inline-flex items-center justify-center h-2.5 sm:h-3.5 overflow-visible">
+                    <i class="fa-brands fa-playstation text-[11px] sm:text-2xl text-stone-100" aria-hidden="true"></i>
+                </span>
+                <span>PlayStation 4 &amp; 5 • Red Dead Online</span>
+            </span>
+        </div>
+
+        <!-- En-tête avec l'Étoile du Marshal et le titre -->
+        <header class="px-4 py-4 sm:px-10 sm:py-8 border-b-2 ink-border">
+            <div class="w-full md:max-w-4xl md:mx-auto grid grid-cols-1 md:grid-cols-[auto_1fr] items-center gap-4 sm:gap-8">
+            <!-- Emplacement de l'Étoile de Marshal : sous "Au Nom de la Loi" sur mobile, à gauche sur tablette/PC -->
+            <div class="order-2 md:order-1 md:row-span-2 flex flex-col items-center shrink-0">
+                <div class="relative w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 bg-transparent flex items-center justify-center overflow-visible">
+                    <!-- Image choisie par l'utilisateur -->
+                    <img
+                        id="custom-badge-photo"
+                        alt="Étoile U.S. Marshal"
+                        class="hidden w-full h-full object-contain bg-transparent drop-shadow-md select-none"
+                    />
+                    <!-- Emplacement vide transparent tant que la photo n'est pas sélectionnée -->
+                    <label
+                        id="default-badge-canvas"
+                        for="badge-file-input"
+                        class="w-full h-full rounded-full border-2 border-dashed border-amber-950/35 hover:border-amber-950/70 bg-transparent flex flex-col items-center justify-center text-center p-3 cursor-pointer transition select-none"
+                    >
+                        <i class="fa-solid fa-star text-2xl sm:text-3xl text-amber-950/50 mb-1.5"></i>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-950/80">Cliquer pour placer votre étoile</span>
+                    </label>
+                </div>
+
+                <!-- Contrôles discrets pour choisir / verrouiller l'étoile -->
+                <div class="mt-2.5 flex flex-wrap items-center justify-center gap-1.5">
+                    <label
+                        for="badge-file-input"
+                        class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-stone-900 hover:bg-stone-800 text-amber-100 text-[11px] font-semibold transition shadow-sm"
+                    >
+                        <i class="fa-solid fa-image"></i> Choisir l'étoile
+                    </label>
+                    <input
+                        id="badge-file-input"
+                        type="file"
+                        accept="image/*"
+                        class="hidden"
+                        onchange="handleBadgeFileSelect(event)"
+                    />
+                    <span
+                        id="badge-lock-indicator"
+                        class="hidden inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-900/15 border border-emerald-800/30 text-emerald-950 text-[11px] font-semibold"
+                    >
+                        <i class="fa-solid fa-lock"></i> Verrouillée
+                    </span>
+                    <button
+                        id="badge-clear-btn"
+                        type="button"
+                        onclick="removeBadgePhoto()"
+                        title="Retirer l'image personnalisée"
+                        class="hidden px-2 py-1 rounded-lg bg-red-900/15 hover:bg-red-900/25 text-red-950 text-[11px] font-semibold transition cursor-pointer"
+                    >
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Surtitre & Titre principal -->
+            <div class="order-1 md:order-2 flex flex-col items-center text-center space-y-2 sm:space-y-3">
+                <div id="western-title-lock-box" class="w-fit max-w-full flex flex-col items-stretch">
+                    <h1 id="main-western-title" class="font-western western-title-outlined text-4xl sm:text-6xl lg:text-7xl leading-none whitespace-nowrap">
+                        Au Nom de la Loi
+                    </h1>
+                    <p id="main-western-subtitle" class="w-full block font-western text-center text-[17px] sm:text-[26px] lg:text-[31px] text-amber-950 mt-1.5 whitespace-nowrap">
+                        <span id="main-western-subtitle-text" class="inline-block origin-center whitespace-nowrap underline decoration-amber-950/80 decoration-2 underline-offset-4">Sous l'autorité du Marshal Randall</span>
+                    </p>
+                </div>
+                <!-- Citation centrée en hauteur avec bouton discret à droite, compacte sur mobile -->
+                <div class="w-full max-w-xl mx-auto flex flex-row items-center justify-between gap-2.5 px-2 pt-8 pb-2 sm:pt-12 sm:pb-4">
+                    <p id="header-quote" class="flex-1 text-xs sm:text-sm italic leading-relaxed text-stone-800 text-center">
+                        « Wanted — Dead or Alive. Un contrat accepté est mené à terme proprement, sans bruit inutile. »
+                    </p>
+                    <button
+                        type="button"
+                        onclick="cycleHeaderQuote()"
+                        title="Afficher une autre citation de Josh Randall (Au nom de la loi)"
+                        class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-950/10 hover:bg-amber-950/20 border border-amber-950/25 text-amber-950 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider transition cursor-pointer"
+                    >
+                        <i class="fa-solid fa-quote-left"></i> Citation
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation sur une seule ligne centrée sous l'étoile -->
+            <div class="order-3 md:order-3 md:col-span-2 flex flex-col items-center text-center w-full pt-1">
+                <!-- Barre de navigation par onglets : grille 2 colonnes parfaitement alignée sur mobile, une seule ligne sur PC -->
+                <nav class="pt-1 w-full max-w-sm sm:max-w-none mx-auto grid grid-cols-2 sm:flex sm:flex-nowrap items-center justify-center gap-1.5 sm:gap-2" aria-label="Sections du registre">
+                    <button
+                        type="button"
+                        data-tab="membres"
+                        onclick="switchTab('membres')"
+                        class="tab-btn w-full sm:w-auto whitespace-nowrap px-2 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl text-[10px] sm:text-sm font-bold uppercase tracking-normal sm:tracking-wider bg-stone-950 text-amber-100 shadow transition cursor-pointer"
+                    >
+                        <i class="fa-solid fa-users mr-1 sm:mr-1.5"></i> Membres (8)
+                    </button>
+                    <button
+                        type="button"
+                        data-tab="activites"
+                        onclick="switchTab('activites')"
+                        class="tab-btn w-full sm:w-auto whitespace-nowrap px-2 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl text-[10px] sm:text-sm font-bold uppercase tracking-normal sm:tracking-wider bg-stone-900/10 hover:bg-stone-900/20 text-stone-900 transition cursor-pointer"
+                    >
+                        <i class="fa-solid fa-crosshairs mr-1 sm:mr-1.5"></i> Primes &amp; Opérations
+                    </button>
+                    <button
+                        type="button"
+                        data-tab="archives"
+                        onclick="switchTab('archives')"
+                        class="tab-btn w-full sm:w-auto whitespace-nowrap px-2 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl text-[10px] sm:text-sm font-bold uppercase tracking-normal sm:tracking-wider bg-stone-900/10 hover:bg-stone-900/20 text-stone-900 transition cursor-pointer"
+                    >
+                        <i class="fa-solid fa-book-open mr-1 sm:mr-1.5"></i> Journal &amp; Archives
+                    </button>
+                    <button
+                        type="button"
+                        data-tab="forum"
+                        onclick="switchTab('forum')"
+                        class="tab-btn w-full sm:w-auto whitespace-nowrap px-2 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl text-[10px] sm:text-sm font-bold uppercase tracking-normal sm:tracking-wider bg-stone-900/10 hover:bg-stone-900/20 text-stone-900 transition cursor-pointer"
+                    >
+                        <i class="fa-solid fa-lock mr-1 sm:mr-1.5 text-amber-700"></i> Forum (Marshal)
+                    </button>
+                    <button
+                        type="button"
+                        data-tab="parametres"
+                        onclick="switchTab('parametres')"
+                        class="tab-btn col-span-2 sm:col-span-1 w-full sm:w-auto whitespace-nowrap px-2 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl text-[10px] sm:text-sm font-bold uppercase tracking-normal sm:tracking-wider bg-stone-900/10 hover:bg-stone-900/20 text-stone-900 transition cursor-pointer"
+                    >
+                        <i class="fa-solid fa-sliders mr-1 sm:mr-1.5"></i> Registre &amp; Sauvegarde
+                    </button>
+                </nav>
+            </div>
+            </div>
+        </header>
+
+        <!-- Contenu principal dynamique -->
+        <main class="p-4 sm:p-8 lg:p-10 space-y-8">
+
+            <!-- ONGLET 1 : LES 8 MEMBRES DE LA BANDE -->
+            <section id="section-membres" class="space-y-6">
+                <!-- Coupure de journal imprimé d'époque (1899) avec portrait N&B de Josh Randall -->
+                <div class="newspaper-shadow-wrap -mx-6 sm:mx-0">
+                <aside class="newspaper-clipping px-4 py-5 sm:p-7 text-stone-900 space-y-3">
+                    <!-- En-tête du journal d'époque -->
+                    <div class="border-b-2 border-stone-900 pb-2">
+                        <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-1 sm:gap-3 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-stone-700 border-b border-stone-900/40 pb-2 mb-2 text-center">
+                            <div class="flex items-center justify-between sm:contents text-[10px] border-b border-stone-900/20 pb-1 sm:border-0 sm:pb-0">
+                                <span class="sm:text-left">Vol. XIV — N° 42</span>
+                                <span class="sm:hidden">Automne 1899 • 2 Cents</span>
+                            </div>
+                            <div class="text-center leading-tight pt-1 sm:pt-0">
+                                <span class="newspaper-masthead block normal-case text-3xl sm:text-5xl text-stone-950 font-normal leading-none">The New Hanover</span>
+                                <span class="newspaper-masthead block normal-case text-6xl sm:text-8xl text-stone-950 font-normal leading-none mt-1">Gazette</span>
+                                <span class="block text-[10px] sm:text-xs font-bold uppercase tracking-[0.22em] text-stone-800 mt-1.5 sm:mt-2">Édition Fédérale</span>
+                            </div>
+                            <span class="hidden sm:block sm:text-right">Automne 1899 • Prix : 2 Cents</span>
+                        </div>
+                        <h2 class="newspaper-headline text-sm sm:text-base font-normal uppercase tracking-wider text-center text-stone-950 leading-snug">
+                            L'Ancien Chasseur de Primes J. Randall Nommé U.S. Marshal
+                        </h2>
+                        <p class="newspaper-body text-center text-xs sm:text-sm italic text-stone-800 mt-0.5">
+                            Trente ans après la <span tabindex="0" class="hist-gloss" data-note="En français : la guerre de Sécession (1861–1865). Les Américains l'appelaient « The Civil War » ou simplement « The War ».">Guerre Civile</span>, la légende de l'Ouest reprend du service sous l'étoile fédérale
+                        </p>
+                    </div>
+
+                    <!-- Corps de l'article avec encart photo N&B -->
+                    <div class="flex flex-col sm:flex-row gap-3.5 sm:gap-5 items-start pt-1">
+                        <!-- Encart photo d'époque en noir et blanc -->
+                        <div class="w-44 sm:w-44 md:w-48 mx-auto sm:mx-0 shrink-0 bg-stone-900/10 border border-stone-900/60 p-2 flex flex-col items-center">
+                            <div class="relative w-full aspect-[4/5] bg-stone-800/15 border border-stone-900/40 overflow-hidden flex items-center justify-center">
+                                <img
+                                    id="marshal-portrait-photo"
+                                    alt="Portrait du Marshal Randall (1899)"
+                                    class="hidden w-full h-full object-cover newspaper-photo-bw select-none"
+                                />
+                                <label
+                                    id="marshal-portrait-placeholder"
+                                    for="portrait-file-input"
+                                    class="w-full h-full flex flex-col items-center justify-center text-center p-3 cursor-pointer hover:bg-stone-900/10 transition"
+                                >
+                                    <i class="fa-solid fa-camera-retro text-2xl text-stone-700 mb-1.5"></i>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-stone-800">Ajouter photo N&amp;B du personnage</span>
+                                </label>
+                            </div>
+                            <p class="text-[10px] italic text-center text-stone-700 mt-1.5 leading-snug">
+                                Fig. 1 — U.S. Marshal Randall, photographie prise à Valentine (1899).
+                            </p>
+                            <div class="mt-1.5 flex items-center gap-1.5">
+                                <label
+                                    for="portrait-file-input"
+                                    class="cursor-pointer inline-flex items-center gap-1 px-2 py-0.5 rounded bg-stone-900 hover:bg-stone-800 text-amber-100 text-[10px] font-semibold transition"
+                                >
+                                    <i class="fa-solid fa-image"></i> Photo
+                                </label>
+                                <input
+                                    id="portrait-file-input"
+                                    type="file"
+                                    accept="image/*"
+                                    class="hidden"
+                                    onchange="handlePortraitFileSelect(event)"
+                                />
+                                <button
+                                    id="portrait-clear-btn"
+                                    type="button"
+                                    onclick="removePortraitPhoto()"
+                                    title="Retirer le portrait"
+                                    class="hidden px-1.5 py-0.5 rounded bg-red-900/20 hover:bg-red-900/30 text-red-950 text-[10px] font-semibold cursor-pointer"
+                                >
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Texte d'article façon presse d'époque -->
+                        <div class="newspaper-body flex-1 text-sm sm:text-[16px] text-stone-900 leading-relaxed space-y-2.5 text-justify">
+                            <p>
+                                <span class="float-left font-black text-3xl sm:text-4xl leading-none mr-2 mt-0.5 newspaper-headline text-stone-950">V</span><strong>ALENTINE, 1899.</strong> — Trente ans après la fin de la <span tabindex="0" class="hist-gloss" data-note="En français : la guerre de Sécession (1861–1865), appelée « The Civil War » par les anciens soldats de l'Union.">Guerre Civile</span>, <strong>J. Randall</strong> approche désormais de la soixantaine. Après ses débuts de jeune chasseur de primes solitaire, l'homme à la célèbre <span tabindex="0" class="hist-gloss" data-note="« Mare's Leg » : carabine Winchester modèle 1892 à canon et crosse raccourcis portée à la ceinture comme un pistolet.">carabine raccourcie</span> avait troqué son statut d'indépendant contre l'étoile d'argent d'<strong>U.S. Marshal</strong> il y a déjà une vingtaine d'années.
+                            </p>
+                            <p>
+                                Toujours aussi redoutable et fidèle à sa parole en cette année <strong>1899</strong>, ce vétéran de la loi fédérale commande aujourd'hui un <span tabindex="0" class="hist-gloss" data-note="En anglais d'époque : un « Posse » (du latin posse comitatus), groupe assermenté par un Marshal ou un shérif.">détachement</span> d'hommes et de femmes triés sur le volet à travers New Hanover, West Elizabeth et Lemoyne pour traquer les bandes les plus dangereuses et faire régner l'ordre dans les territoires encore indomptés.
+                            </p>
+                        </div>
+                    </div>
+                </aside>
+                </div>
+
+                <div class="!mt-10 sm:!mt-12 flex flex-col sm:flex-row items-center sm:items-center justify-between text-center sm:text-left gap-3 border-b ink-border pb-4">
+                    <div>
+                        <h2 class="font-western text-2xl sm:text-3xl text-stone-950">Effectif du Détachement</h2>
+                        <p class="text-sm text-stone-700">Cliquez sur un membre pour modifier son nom, sa monture, ses armes ou sa devise.</p>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="openAddMemberModal()"
+                        class="self-center sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-900 hover:bg-amber-800 text-amber-50 text-xs font-bold uppercase tracking-wider shadow transition cursor-pointer"
+                    >
+                        <i class="fa-solid fa-user-plus"></i> Ajouter un chasseur
+                    </button>
+                </div>
+
+                <!-- Grille des membres -->
+                <div id="members-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+                <!-- Double encart de recrutement 1899 : Affiche "THE LAW NEEDS YOU" à gauche sur PC + Gravure Oncle Sam (The Puck 1899) à droite sur PC -->
+                <div class="!mt-10 sm:!mt-12 flex flex-col md:flex-row items-center md:items-start justify-center max-w-6xl mx-auto">
+                    <!-- Gravure d'époque Oncle Sam 1899 (The Puck) : fond rendu 100 % transparent, image sous l'étoile et notice au premier plan absolu -->
+                <aside class="order-1 md:order-2 relative z-10 isolate md:mt-16 md:ml-4 lg:ml-6 flex flex-col items-center justify-center shrink-0 transform rotate-6 transition-transform">
+                    <div
+                        tabindex="0"
+                        class="group relative z-10 w-[340px] sm:w-[440px] md:w-[460px] flex items-center justify-center bg-transparent border-0 outline-none shadow-none cursor-help focus:outline-none overflow-visible"
+                    >
+                        <img
+                            id="uncle-sam-1899-photo"
+                            alt="Uncle Sam Looks to the West — The Puck 1899"
+                            title="L'Oncle Sam montrera du doigt et dira « I Want You » à partir de 1917."
+                            class="hidden relative z-0 w-full h-auto object-contain uncle-sam-folded-paper bg-transparent border-0 outline-none shadow-none select-none"
+                        />
+                        <!-- Teinte papier légèrement plié et pliures superposées sur la gravure -->
+                        <div
+                            aria-hidden="true"
+                            class="pointer-events-none hidden z-[5] absolute inset-0 mix-blend-color"
+                            style="background-color: #cfb47c;"
+                        ></div>
+                        <div
+                            aria-hidden="true"
+                            class="pointer-events-none hidden z-[6] absolute inset-0 opacity-60"
+                            style="background-image: linear-gradient(125deg, transparent 46.5%, rgba(72, 50, 28, 0.24) 49.4%, rgba(236, 214, 162, 0.35) 50.2%, rgba(72, 50, 28, 0.16) 51%, transparent 53.5%), linear-gradient(38deg, transparent 48%, rgba(72, 50, 28, 0.16) 50%, rgba(236, 214, 162, 0.24) 50.7%, transparent 52.5%);"
+                        ></div>
+                        <!-- Infobulle historique au survol / toucher de la gravure, toujours au premier plan au-dessus de toute image -->
+                            <div class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity duration-200 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] sm:w-[320px] px-3.5 py-2.5 rounded-xl bg-stone-950/95 text-amber-100 text-xs leading-snug text-center shadow-2xl border border-amber-500/45 z-[2147483647] transform -rotate-6">
+                                <span class="block text-[10px] font-bold uppercase tracking-widest text-amber-400 mb-0.5">
+                                    <i class="fa-solid fa-clock-rotate-left mr-1"></i> Note Historique
+                                </span>
+                                L'Oncle Sam montrera du doigt et dira « I Want You » à partir de 1917.
+                            </div>
+                            <label
+                                id="uncle-sam-1899-placeholder"
+                                for="uncle-sam-file-input"
+                                class="w-full aspect-[4/5] flex flex-col items-center justify-center text-center p-6 cursor-pointer transition bg-transparent"
+                            >
+                                <i class="fa-solid fa-scroll text-3xl text-amber-950/60 mb-2"></i>
+                                <span class="text-sm font-bold uppercase tracking-wider text-stone-900">Gravure Oncle Sam (1899)</span>
+                                <span class="text-xs text-stone-700 mt-1">Placez <code class="font-mono">IMAGES/UncleSam.webp</code> ou cliquez ici</span>
+                            </label>
+                        </div>
+
+                        <div class="mt-2 flex items-center justify-center gap-2">
+                            <label
+                                for="uncle-sam-file-input"
+                                class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-900 hover:bg-stone-800 text-amber-100 text-[10px] font-bold uppercase tracking-wider transition"
+                            >
+                                <i class="fa-solid fa-image"></i> Image
+                            </label>
+                            <input
+                                id="uncle-sam-file-input"
+                                type="file"
+                                accept="image/*"
+                                class="hidden"
+                                onchange="handleUncleSamFileSelect(event)"
+                            />
+                            <button
+                                id="uncle-sam-clear-btn"
+                                type="button"
+                                onclick="removeUncleSamPhoto()"
+                                title="Retirer la gravure"
+                                class="hidden px-2 py-1 rounded-lg bg-red-900/20 hover:bg-red-900/30 text-red-950 text-[10px] font-bold cursor-pointer"
+                            >
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </aside>
+
+                    <!-- Colonne gauche sur PC : Affichette "THE LAW NEEDS YOU" + Photo du bureau remontée juste en dessous -->
+                    <div class="order-2 md:order-1 relative z-20 flex flex-col items-center md:items-start w-full max-w-xl -mt-20 sm:-mt-24 md:mt-6 md:-mr-8">
+                        <!-- Affichette placardée de recrutement fédéral (légèrement inclinée à gauche pour un rendu moins rigide) -->
+                        <div class="relative z-20 w-full bg-[#efe2c2] border-[3px] border-stone-950 rounded-sm p-2.5 sm:p-3 shadow-[0_4px_10px_rgba(20,14,8,0.22)] overflow-hidden transform -rotate-1" style="background-image: radial-gradient(circle at 50% 50%, rgba(252, 246, 232, 0.55) 35%, rgba(168, 134, 82, 0.35) 100%);">
+                            <div class="border-2 border-stone-900 px-3.5 py-2.5 sm:px-5 sm:py-3 text-center flex flex-col items-center space-y-1.5">
+                                <!-- Surtitre officiel encadré -->
+                                <div class="w-full border-y border-stone-900 py-0.5 bg-stone-900/5">
+                                    <p class="text-[10px] font-black uppercase tracking-[0.24em] text-stone-950">
+                                        ★ Avis de Recrutement Fédéral • 1899 ★
+                                    </p>
+                                </div>
+
+                                <!-- Grand titre façon placard western sur une ligne compacte -->
+                                <div class="w-full flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-3 pt-0.5">
+                                    <h3 class="font-western text-3xl sm:text-4xl text-stone-950 tracking-wider leading-none">
+                                        THE LAW NEEDS YOU
+                                    </h3>
+                                    <span class="hidden sm:inline text-stone-900 font-bold">•</span>
+                                    <p class="font-serif-editorial text-base sm:text-lg text-red-950 uppercase tracking-widest leading-none">
+                                        La Loi a Besoin de Toi
+                                    </p>
+                                </div>
+
+                                <!-- Filet d'imprimerie avec étoile du Marshal -->
+                                <div class="w-full flex items-center gap-2">
+                                    <span class="flex-1 h-[1.5px] bg-stone-900"></span>
+                                    <i class="fa-solid fa-star text-xs text-amber-900"></i>
+                                    <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] text-stone-900">U.S. Marshal Service</span>
+                                    <i class="fa-solid fa-star text-xs text-amber-900"></i>
+                                    <span class="flex-1 h-[1.5px] bg-stone-900"></span>
+                                </div>
+
+                                <!-- Corps façon placard d'enrôlement officiel compact -->
+                                <div class="newspaper-body text-stone-950 px-1">
+                                    <p class="text-xs leading-snug text-stone-900">
+                                        <strong>Assermentation des Chasseurs de Primes :</strong> Tout cavalier loyal et tireur aguerri souhaitant servir l'ordre dans les <strong>Cinq États</strong> est invité à prêter serment sous les ordres du <strong>Marshal Randall</strong>.
+                                    </p>
+                                </div>
+
+                                <!-- Ligne de pied intégrée dans l'encart : Juridiction + bouton Prêter Serment côte à côte -->
+                                <div class="w-full border-t border-stone-900/80 pt-2 mt-0.5 flex flex-col sm:flex-row items-center justify-between gap-2">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-stone-900">
+                                        Cinq États • Primes &amp; Convois
+                                    </span>
+                                    <button
+                                        type="button"
+                                        onclick="openOathModal()"
+                                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-sm bg-stone-950 hover:bg-red-950 text-amber-100 border border-stone-900 text-[11px] font-bold uppercase tracking-[0.16em] shadow transition cursor-pointer shrink-0"
+                                    >
+                                        <i class="fa-solid fa-star text-amber-400"></i> Prêter Serment
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Photo du bureau remontée juste sous THE LAW NEEDS YOU, coupée droite et inclinée un peu plus (-rotate-6) -->
+                        <aside class="relative z-10 w-full sm:w-[29.5rem] md:w-[32.5rem] -mt-3 sm:-mt-4 md:-mt-3 md:ml-12 flex flex-col justify-between transform -rotate-6">
+                            <div class="period-photo-mount">
+                                <div class="relative w-full aspect-[16/10] bg-stone-900/15 border border-stone-900/45 overflow-hidden flex items-center justify-center">
+                                    <img
+                                        id="office-archive-photo"
+                                        alt="Bureau fédéral du Shérif / U.S. Marshal (1899)"
+                                        class="hidden w-full h-full object-cover office-photo-natural select-none"
+                                    />
+                                    <div
+                                        aria-hidden="true"
+                                        class="pointer-events-none hidden absolute inset-0 opacity-45"
+                                        style="background-image: radial-gradient(circle at 50% 50%, transparent 62%, rgba(92, 64, 30, 0.24) 100%), linear-gradient(135deg, transparent 48%, rgba(72, 50, 28, 0.11) 50%, transparent 52%);"
+                                    ></div>
+                                    <label
+                                        id="office-archive-placeholder"
+                                        for="office-photo-input"
+                                        class="w-full h-full flex flex-col items-center justify-center text-center p-4 cursor-pointer hover:bg-stone-900/10 transition"
+                                    >
+                                        <i class="fa-solid fa-building-columns text-2xl text-amber-950/60 mb-1.5"></i>
+                                        <span class="text-xs font-bold uppercase tracking-wider text-stone-900">Photo du Bureau (N&amp;B)</span>
+                                        <span class="text-[11px] text-stone-700 mt-1">Blackwater, Valentine ou Rhodes • Cliquer pour placer</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="pt-1.5 px-1 flex items-center justify-end gap-2">
+                                <div class="flex items-center gap-1 shrink-0">
+                                    <label
+                                        for="office-photo-input"
+                                        title="Choisir une ou plusieurs photos de bureaux"
+                                        class="cursor-pointer inline-flex items-center gap-1 px-2 py-1 rounded-none bg-stone-900 hover:bg-stone-800 text-amber-100 text-[10px] font-bold uppercase tracking-wider transition"
+                                    >
+                                        <i class="fa-solid fa-camera"></i> Photo
+                                    </label>
+                                    <input
+                                        id="office-photo-input"
+                                        type="file"
+                                        accept="image/*"
+                                        multiple
+                                        class="hidden"
+                                        onchange="handleOfficePhotoSelect(event)"
+                                    />
+                                    <button
+                                        id="office-photo-clear-btn"
+                                        type="button"
+                                        onclick="removeOfficePhoto()"
+                                        title="Retirer la photo du bureau"
+                                        class="hidden px-2 py-1 rounded-none bg-red-900/20 hover:bg-red-900/30 text-red-950 text-[10px] font-bold cursor-pointer"
+                                    >
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Étoile U.S. Marshal posée sur l'ensemble (visible sur mobile et PC), au-dessus de la gravure de l'Oncle Sam -->
+                            <div
+                                title="Insigne Fédéral — U.S. Marshal Service (1899)"
+                                style="transform: rotate(14deg); filter: contrast(128%) drop-shadow(8px 14px 6px rgba(18, 12, 6, 0.72)) drop-shadow(16px 26px 18px rgba(18, 12, 6, 0.58));"
+                                class="flex flex-col items-center justify-center select-none absolute -bottom-16 -right-10 sm:-bottom-20 sm:-right-24 md:-bottom-24 md:-right-48 w-44 h-44 sm:w-64 sm:h-64 md:w-[22rem] md:h-[22rem] z-[999]"
+                            >
+                                <img
+                                    id="second-marshal-badge-photo"
+                                    alt="Insigne Fédéral U.S. Marshal"
+                                    onclick="document.getElementById('second-badge-file-input').click()"
+                                    class="hidden w-full h-full object-contain contrast-125 cursor-pointer select-none"
+                                />
+                                <label
+                                    id="second-marshal-badge-placeholder"
+                                    for="second-badge-file-input"
+                                    class="w-32 h-32 sm:w-44 sm:h-44 md:w-48 md:h-48 rounded-full border-2 border-dashed border-amber-950/60 bg-[#efe2c2]/90 hover:bg-[#efe2c2] flex flex-col items-center justify-center text-center p-3 sm:p-4 cursor-pointer shadow-md transition"
+                                >
+                                    <i class="fa-solid fa-star text-2xl sm:text-3xl text-amber-900 mb-1"></i>
+                                    <span class="text-[10px] sm:text-xs font-black uppercase leading-tight text-stone-900">Placer l'étoile U.S. Marshal</span>
+                                </label>
+                                <input
+                                    id="second-badge-file-input"
+                                    type="file"
+                                    accept="image/*"
+                                    class="hidden"
+                                    onchange="handleSecondBadgeFileSelect(event)"
+                                />
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ONGLET 2 : PRIMES & OPÉRATIONS -->
+            <section id="section-activites" class="hidden space-y-6">
+                <div class="border-b ink-border pb-4">
+                    <h2 class="font-western text-2xl sm:text-3xl text-stone-950">Tableau des Primes &amp; Contrats</h2>
+                    <p class="text-sm text-stone-700">Planification des chasses légendaires, convois et patrouilles de la troupe.</p>
+                </div>
+
+                <!-- Formulaire rapide d'ajout d'avis de recherche -->
+                <form onsubmit="addBountyContract(event)" class="card-parchment rounded-xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Cible recherchée</label>
+                        <input id="bounty-target" type="text" required placeholder="Ex: Etta Doyle" class="w-full px-3 py-2 rounded-lg bg-white/80 border border-stone-400 text-sm focus:outline-none focus:border-amber-900" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">État / Secteur</label>
+                        <input id="bounty-region" type="text" required placeholder="Ex: Lemoyne / Saint Denis" class="w-full px-3 py-2 rounded-lg bg-white/80 border border-stone-400 text-sm focus:outline-none focus:border-amber-900" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Condition</label>
+                        <select id="bounty-status" class="w-full px-3 py-2 rounded-lg bg-white/80 border border-stone-400 text-sm focus:outline-none focus:border-amber-900">
+                            <option value="Capture Vivante Exigée">Capture Vivante Exigée</option>
+                            <option value="Mort ou Vif">Mort ou Vif</option>
+                            <option value="Escorte de Convoi">Escorte de Convoi</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full px-4 py-2 rounded-lg bg-stone-950 hover:bg-stone-800 text-amber-100 text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                        <i class="fa-solid fa-thumbtack mr-1"></i> Épingler l'avis
+                    </button>
+                </form>
+
+                <!-- Liste des avis de recherche -->
+                <div id="bounties-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </section>
+
+            <!-- ONGLET 3 : JOURNAL & ARCHIVES -->
+            <section id="section-archives" class="hidden space-y-6">
+                <div class="border-b ink-border pb-4">
+                    <h2 class="font-western text-2xl sm:text-3xl text-stone-950">Journal de Bord du Marshal</h2>
+                    <p class="text-sm text-stone-700">Récits des faits d'armes, captures marquantes et souvenirs de la bande.</p>
+                </div>
+
+                <form onsubmit="addLogEntry(event)" class="card-parchment rounded-xl p-4 sm:p-5 space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Titre du rapport</label>
+                            <input id="log-title" type="text" required placeholder="Ex: Embuscade déjouée à Blackwater" class="w-full px-3 py-2 rounded-lg bg-white/80 border border-stone-400 text-sm focus:outline-none focus:border-amber-900" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Auteur</label>
+                            <input id="log-author" type="text" required value="Marshal Randall" class="w-full px-3 py-2 rounded-lg bg-white/80 border border-stone-400 text-sm focus:outline-none focus:border-amber-900" />
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Compte-rendu</label>
+                        <textarea id="log-body" rows="2" required placeholder="Notez les événements de la soirée..." class="w-full px-3 py-2 rounded-lg bg-white/80 border border-stone-400 text-sm focus:outline-none focus:border-amber-900"></textarea>
+                    </div>
+                    <button type="submit" class="px-4 py-2 rounded-lg bg-amber-900 hover:bg-amber-800 text-amber-50 text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                        <i class="fa-solid fa-feather-pointed mr-1"></i> Consigner au registre
+                    </button>
+                </form>
+
+                <div id="logs-list" class="space-y-3"></div>
+            </section>
+
+            <!-- ONGLET 4 : FORUM DU DÉTACHEMENT (RÉSERVÉ AU MARSHAL TANT QU'IL N'EST PAS TERMINÉ) -->
+            <section id="section-forum" class="hidden space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b ink-border pb-4">
+                    <div>
+                        <h2 class="font-western text-2xl sm:text-3xl text-stone-950">Forum du Détachement</h2>
+                        <p class="text-sm text-stone-700">Espace actuellement en travaux, réservé à l'accès du Marshal Randall.</p>
+                    </div>
+                    <div id="forum-marshal-status-bar" class="flex items-center gap-2"></div>
+                </div>
+
+                <!-- Écran de verrouillage tant que le Marshal n'a pas déverrouillé sa session sur cet appareil -->
+                <div id="forum-marshal-gate" class="card-parchment rounded-2xl p-6 sm:p-8 max-w-xl mx-auto text-center space-y-4 border-2 border-amber-950/35">
+                    <div class="w-12 h-12 rounded-full bg-stone-950 text-amber-400 flex items-center justify-center mx-auto text-lg shadow">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <div class="space-y-1.5">
+                        <h3 class="font-western text-2xl text-stone-950">Accès Réservé au Marshal</h3>
+                        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                            Le forum est encore en cours de préparation. Tant qu'il n'est pas terminé, seul le <strong>Marshal Randall</strong> peut y accéder sur son appareil.
+                        </p>
+                    </div>
+                    <form onsubmit="unlockMarshalForum(event)" class="max-w-xs mx-auto space-y-2.5 pt-1">
+                        <input
+                            id="forum-marshal-passcode"
+                            type="password"
+                            required
+                            placeholder="Code du Marshal (défaut : randall1899)"
+                            class="w-full px-3.5 py-2 rounded-lg bg-white border border-stone-400 text-sm text-center focus:outline-none focus:border-amber-900"
+                        />
+                        <button
+                            type="submit"
+                            class="w-full px-4 py-2 rounded-lg bg-stone-950 hover:bg-stone-800 text-amber-100 text-xs font-bold uppercase tracking-wider transition cursor-pointer"
+                        >
+                            <i class="fa-solid fa-key mr-1.5 text-amber-400"></i> Déverrouiller l'accès Marshal
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contenu du forum visible uniquement pour le Marshal -->
+                <div id="forum-marshal-workspace" class="hidden space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-amber-950/10 border border-amber-900/30 rounded-xl px-4 py-2.5 text-xs">
+                        <span class="font-bold text-amber-950">
+                            <i class="fa-solid fa-shield-halved mr-1.5"></i> Mode brouillon actif : accès réservé au Marshal Randall.
+                        </span>
+                        <button
+                            type="button"
+                            onclick="lockMarshalForum()"
+                            class="px-3 py-1 rounded-lg bg-stone-900 hover:bg-stone-800 text-amber-100 text-[11px] font-bold uppercase tracking-wider cursor-pointer"
+                        >
+                            <i class="fa-solid fa-lock mr-1"></i> Verrouiller
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1.5" id="forum-category-filters">
+                        <button type="button" onclick="setForumCategoryFilter('Toutes')" data-cat="Toutes" class="forum-cat-btn px-3 py-1.5 rounded-lg bg-stone-950 text-amber-100 text-xs font-bold uppercase tracking-wider cursor-pointer">Toutes</button>
+                        <button type="button" onclick="setForumCategoryFilter('Sessions PS4')" data-cat="Sessions PS4" class="forum-cat-btn px-3 py-1.5 rounded-lg bg-stone-900/10 hover:bg-stone-900/20 text-stone-900 text-xs font-bold uppercase tracking-wider cursor-pointer">Sessions PS4/PS5</button>
+                        <button type="button" onclick="setForumCategoryFilter('Tactiques & Équipement')" data-cat="Tactiques & Équipement" class="forum-cat-btn px-3 py-1.5 rounded-lg bg-stone-900/10 hover:bg-stone-900/20 text-stone-900 text-xs font-bold uppercase tracking-wider cursor-pointer">Tactiques</button>
+                        <button type="button" onclick="setForumCategoryFilter('Taverne & Récits')" data-cat="Taverne & Récits" class="forum-cat-btn px-3 py-1.5 rounded-lg bg-stone-900/10 hover:bg-stone-900/20 text-stone-900 text-xs font-bold uppercase tracking-wider cursor-pointer">Taverne</button>
+                    </div>
+
+                    <!-- Ouvrir un nouveau sujet de discussion -->
+                    <form onsubmit="addForumTopic(event)" class="card-parchment rounded-xl p-4 sm:p-5 space-y-3">
+                        <h3 class="font-western text-lg text-stone-950"><i class="fa-solid fa-pen-nib mr-1.5 text-amber-900"></i> Ouvrir une nouvelle discussion</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Titre du sujet</label>
+                                <input id="forum-topic-title" type="text" required placeholder="Ex: Session primes légendaires vendredi 21h" class="w-full px-3 py-2 rounded-lg bg-white/80 border border-stone-400 text-sm focus:outline-none focus:border-amber-900" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Catégorie</label>
+                                <select id="forum-topic-category" class="w-full px-3 py-2 rounded-lg bg-white/80 border border-stone-400 text-sm focus:outline-none focus:border-amber-900">
+                                    <option value="Sessions PS4">Sessions PS4/PS5</option>
+                                    <option value="Tactiques & Équipement">Tactiques &amp; Équipement</option>
+                                    <option value="Taverne & Récits">Taverne &amp; Récits</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Membre</label>
+                                <select id="forum-topic-author" class="forum-member-select w-full px-3 py-2 rounded-lg bg-white/80 border border-stone-400 text-sm focus:outline-none focus:border-amber-900"></select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Message</label>
+                            <textarea id="forum-topic-body" rows="2" required placeholder="Écrivez votre message aux membres de la bande..." class="w-full px-3 py-2 rounded-lg bg-white/80 border border-stone-400 text-sm focus:outline-none focus:border-amber-900"></textarea>
+                        </div>
+                        <button type="submit" class="px-4 py-2 rounded-lg bg-stone-950 hover:bg-stone-800 text-amber-100 text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                            <i class="fa-solid fa-paper-plane mr-1"></i> Publier sur le forum
+                        </button>
+                    </form>
+
+                    <!-- Liste des sujets et réponses -->
+                    <div id="forum-topics-list" class="space-y-4"></div>
+                </div>
+            </section>
+
+            <!-- ONGLET 5 : REGISTRE & SAUVEGARDE -->
+            <section id="section-parametres" class="hidden space-y-6">
+                <div class="border-b ink-border pb-4">
+                    <h2 class="font-western text-2xl sm:text-3xl text-stone-950">Registre &amp; Synchronisation Téléphone / PC</h2>
+                    <p class="text-sm text-stone-700">L'étoile du Marshal est verrouillée dans votre navigateur. Utilisez les outils ci-dessous pour la transférer sur votre PC.</p>
+                </div>
+
+                <!-- Bloc de transfert Téléphone -> PC -->
+                <div class="card-parchment rounded-xl p-5 space-y-4 border-2 border-amber-900/40">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-laptop-file text-2xl text-amber-900 mt-0.5"></i>
+                        <div>
+                            <h3 class="font-western text-xl text-stone-950">Transférer cette page et l'étoile vers votre PC</h3>
+                            <p class="text-xs text-stone-700 leading-relaxed mt-1">
+                                Les navigateurs isolent la mémoire du téléphone de celle de l'ordinateur. Cliquez sur <strong>Exporter la page pour PC (.html)</strong> pour obtenir un fichier prêt à ouvrir sur votre ordinateur avec votre étoile et vos 8 membres déjà intégrés.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3">
+                        <button
+                            type="button"
+                            onclick="exportStandalonePageForPC()"
+                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-stone-950 hover:bg-stone-800 text-amber-100 text-xs font-bold uppercase tracking-wider shadow cursor-pointer"
+                        >
+                            <i class="fa-solid fa-download"></i> Exporter la page pour PC (.html)
+                        </button>
+                        <button
+                            type="button"
+                            onclick="copyBadgeSyncCode()"
+                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-900 hover:bg-amber-800 text-amber-50 text-xs font-bold uppercase tracking-wider shadow cursor-pointer"
+                        >
+                            <i class="fa-solid fa-copy"></i> Copier le code de l'étoile
+                        </button>
+                        <button
+                            type="button"
+                            onclick="toggleBadgePasteBox()"
+                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-stone-900/15 hover:bg-stone-900/25 text-stone-900 text-xs font-bold uppercase tracking-wider cursor-pointer"
+                        >
+                            <i class="fa-solid fa-paste"></i> Coller un code d'étoile sur PC
+                        </button>
+                    </div>
+
+                    <div id="badge-paste-container" class="hidden pt-2 space-y-2">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-stone-800">Collez ici le code copié depuis votre téléphone :</label>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input
+                                id="badge-sync-input"
+                                type="text"
+                                placeholder="data:image/..."
+                                class="flex-1 px-3 py-2 rounded-lg bg-white border border-stone-400 text-xs font-mono"
+                            />
+                            <button
+                                type="button"
+                                onclick="applyBadgeSyncCode()"
+                                class="px-4 py-2 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+                            >
+                                Verrouiller sur ce PC
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chemin local de secours -->
+                <div class="card-parchment rounded-xl p-5 space-y-3">
+                    <h3 class="font-western text-xl text-stone-950">Chemin local de secours (dossier images/)</h3>
+                    <p class="text-xs text-stone-700 leading-relaxed">
+                        Si vous ouvrez le fichier HTML directement depuis un dossier sur votre disque dur PC sans image verrouillée, il cherchera automatiquement ce fichier local :
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input
+                            id="local-badge-path-input"
+                            type="text"
+                            value="images/etoile.png"
+                            class="flex-1 px-3 py-2 rounded-lg bg-white/90 border border-stone-400 text-sm font-mono"
+                        />
+                        <button
+                            type="button"
+                            onclick="saveLocalBadgeRelativePath()"
+                            class="px-4 py-2 rounded-lg bg-stone-950 text-amber-100 text-xs font-bold uppercase tracking-wider cursor-pointer"
+                        >
+                            Enregistrer le chemin
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-parchment rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-western text-xl text-stone-950">Réinitialiser les textes par défaut</h3>
+                        <p class="text-xs text-stone-700">Restaure la liste initiale des 8 chasseurs de primes sans effacer votre étoile verrouillée.</p>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="confirmResetData()"
+                        class="px-4 py-2 rounded-xl bg-red-900 hover:bg-red-800 text-white text-xs font-bold uppercase tracking-wider transition cursor-pointer shrink-0"
+                    >
+                        <i class="fa-solid fa-rotate-left mr-1"></i> Réinitialiser les textes
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Image du jeu en bas de page : format vertical 1440x2560 sur mobile, horizontal 3840x2160 sur PC/tablette -->
+        <section class="px-3 pb-3 sm:px-6 sm:pb-6">
+            <div class="relative w-full max-w-xs sm:max-w-md md:max-w-2xl mx-auto aspect-[9/16] md:aspect-video rounded-xl overflow-hidden border-2 border-amber-950/50 bg-stone-950 shadow-xl">
+                <img
+                    id="random-banner-img"
+                    alt="Illustration Red Dead Online — Au Nom de la Loi"
+                    class="w-full h-full object-cover object-center transition-opacity duration-500"
+                />
+                <!-- Visuel illustré de secours tant que les images locales ne sont pas chargées -->
+                <div id="banner-fallback-poster" class="hidden absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-900/90 to-amber-950/70 flex flex-col items-center justify-center text-center p-6">
+                    <i class="fa-solid fa-hat-cowboy text-4xl sm:text-5xl text-amber-400/90 mb-3"></i>
+                    <p class="font-western text-2xl sm:text-4xl text-amber-100 tracking-wider">Red Dead Online • Frontier Pursuits</p>
+                    <p class="text-xs sm:text-sm text-stone-300 max-w-md mt-2">
+                        Placez ce fichier à côté de votre dossier <code class="px-1.5 py-0.5 rounded bg-stone-800 text-amber-300 font-mono">IMAGES/</code> ou sélectionnez vos images ci-dessous pour afficher un visuel fixe différent à chaque ouverture.
+                    </p>
+                    <label
+                        for="manual-banner-files-input"
+                        class="mt-4 cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-900 hover:bg-amber-800 text-amber-50 text-xs font-bold uppercase tracking-wider shadow transition"
+                    >
+                        <i class="fa-solid fa-images"></i> Charger mes images RDR2
+                    </label>
+                </div>
+
+                <!-- Barre discrète en bas de l'image -->
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-4 py-3 flex items-center justify-between gap-2 text-amber-100">
+                    <span id="banner-caption-label" class="text-[11px] sm:text-xs font-semibold tracking-wider uppercase flex items-center gap-1.5 truncate">
+                        <i class="fa-solid fa-star text-amber-400"></i> Red Dead Online • Juridiction du Marshal Randall
+                    </span>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <label
+                            for="manual-banner-files-input"
+                            title="Charger vos images depuis le dossier IMAGES"
+                            class="cursor-pointer px-2.5 py-1 rounded-lg bg-stone-900/85 hover:bg-stone-800 border border-amber-500/30 text-[11px] font-bold uppercase tracking-wider text-amber-200 transition"
+                        >
+                            <i class="fa-solid fa-folder-open"></i>
+                        </label>
+                    </div>
+                </div>
+                <input
+                    id="manual-banner-files-input"
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    class="hidden"
+                    onchange="handleManualBannerImagesSelect(event)"
+                />
+            </div>
+        </section>
+
+        <!-- Pied de page -->
+        <footer class="bg-stone-950 text-stone-400 px-6 py-4 rounded-b-[14px] text-center text-xs border-t border-amber-900/40">
+            Bande « Au Nom de la Loi » • Red Dead Online (PS4 &amp; PS5) • Commandée par le Marshal Randall
+        </footer>
+    </div>
+
+    <!-- Modale d'édition / ajout d'un membre -->
+    <div id="member-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="parchment-sheet max-w-md w-full rounded-2xl border-2 border-amber-950/50 p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b ink-border pb-3">
+                <h3 id="modal-title" class="font-western text-2xl text-stone-950">Modifier le chasseur</h3>
+                <button type="button" onclick="closeMemberModal()" class="text-stone-700 hover:text-stone-950 text-lg cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="saveMemberForm(event)" class="space-y-3">
+                <input type="hidden" id="edit-member-id" />
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Nom / Pseudo PSN</label>
+                    <input id="edit-member-name" type="text" required class="w-full px-3 py-2 rounded-lg bg-white border border-stone-400 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Rôle dans la bande</label>
+                    <input id="edit-member-role" type="text" required class="w-full px-3 py-2 rounded-lg bg-white border border-stone-400 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Monture principale</label>
+                    <input id="edit-member-horse" type="text" required class="w-full px-3 py-2 rounded-lg bg-white border border-stone-400 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Arme favorite</label>
+                    <input id="edit-member-weapon" type="text" required class="w-full px-3 py-2 rounded-lg bg-white border border-stone-400 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Devise</label>
+                    <input id="edit-member-motto" type="text" class="w-full px-3 py-2 rounded-lg bg-white border border-stone-400 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Portrait du personnage (Visage • N&amp;B 1899)</label>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-lg border border-stone-400 bg-stone-200 overflow-hidden flex items-center justify-center shrink-0">
+                            <img id="edit-member-avatar-preview" alt="Aperçu portrait" class="hidden w-full h-full object-cover newspaper-photo-bw" />
+                            <i id="edit-member-avatar-icon" class="fa-solid fa-user-tie text-stone-500 text-lg"></i>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <label for="edit-member-avatar-file" class="cursor-pointer px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-amber-100 text-xs font-bold uppercase tracking-wider transition">
+                                <i class="fa-solid fa-camera mr-1"></i> Choisir photo
+                            </label>
+                            <input id="edit-member-avatar-file" type="file" accept="image/*" class="hidden" onchange="handleModalMemberAvatarSelect(event)" />
+                            <button type="button" id="edit-member-avatar-clear" onclick="clearModalMemberAvatar()" class="hidden px-2.5 py-1.5 rounded-lg bg-red-900/15 hover:bg-red-900/25 text-red-950 text-xs font-bold cursor-pointer">
+                                Retirer
+                            </button>
+                        </div>
+                    </div>
+                    <input type="hidden" id="edit-member-avatar-data" />
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeMemberModal()" class="px-4 py-2 rounded-xl bg-stone-300 hover:bg-stone-400 text-stone-900 text-xs font-bold uppercase cursor-pointer">
+                        Annuler
+                    </button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-stone-950 hover:bg-stone-800 text-amber-100 text-xs font-bold uppercase cursor-pointer">
+                        Enregistrer
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modale d'inscription officielle : Prêter Serment -->
+    <div id="oath-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="parchment-sheet max-w-lg w-full rounded-2xl border-2 border-amber-950/60 p-5 sm:p-6 space-y-4 shadow-2xl my-auto">
+            <div class="flex items-start justify-between border-b-2 ink-border pb-3 gap-2">
+                <div>
+                    <span class="text-[10px] font-black uppercase tracking-[0.22em] text-amber-900 block">
+                        ★ Bureau Fédéral du Marshal Randall • 1899 ★
+                    </span>
+                    <h3 class="font-western text-2xl sm:text-3xl text-stone-950 leading-none mt-1">Acte d'Assermentation</h3>
+                </div>
+                <button type="button" onclick="closeOathModal()" class="text-stone-700 hover:text-stone-950 text-lg p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <p class="newspaper-body text-xs sm:text-sm italic text-stone-800 bg-stone-900/5 border border-stone-900/20 rounded-xl p-3 leading-relaxed">
+                « Moi, chasseur de primes soussigné, jure solennellement de servir l'ordre fédéral dans les Cinq États sous le commandement du <strong>Marshal Randall</strong> et de respecter la parole donnée. »
+            </p>
+
+            <form onsubmit="submitOathForm(event)" class="space-y-3">
+                <!-- Portrait converti automatiquement en N&B d'époque -->
+                <div class="flex items-center gap-3.5 p-3 rounded-xl bg-stone-900/5 border border-amber-950/25">
+                    <label for="oath-avatar-file" class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl border-2 border-dashed border-amber-950/50 bg-[#e8dcc4] overflow-hidden flex flex-col items-center justify-center text-center shrink-0 cursor-pointer hover:border-amber-950 transition">
+                        <img id="oath-avatar-preview" alt="Portrait N&B" class="hidden w-full h-full object-cover newspaper-photo-bw" />
+                        <div id="oath-avatar-placeholder" class="p-1 flex flex-col items-center justify-center">
+                            <i class="fa-solid fa-camera-retro text-amber-900 text-lg"></i>
+                            <span class="text-[9px] font-bold uppercase text-stone-800 leading-tight mt-1">Photo N&amp;B</span>
+                        </div>
+                    </label>
+                    <div class="flex-1 space-y-1">
+                        <p class="text-xs font-bold uppercase tracking-wider text-stone-900">Portrait du personnage (1899)</p>
+                        <p class="text-[11px] text-stone-700 leading-snug">
+                            Importez le visage de votre personnage : il sera automatiquement recadré et traité en <strong>noir &amp; blanc d'époque</strong>.
+                        </p>
+                        <div class="flex items-center gap-2 pt-0.5">
+                            <label for="oath-avatar-file" class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-900 hover:bg-stone-800 text-amber-100 text-[10px] font-bold uppercase tracking-wider transition">
+                                <i class="fa-solid fa-image"></i> Importer mon visage
+                            </label>
+                            <button type="button" id="oath-avatar-clear" onclick="clearOathAvatar()" class="hidden px-2 py-1 rounded-lg bg-red-900/15 hover:bg-red-900/25 text-red-950 text-[10px] font-bold cursor-pointer">
+                                Retirer
+                            </button>
+                        </div>
+                        <input id="oath-avatar-file" type="file" accept="image/*" class="hidden" onchange="handleOathAvatarSelect(event)" />
+                        <input type="hidden" id="oath-avatar-data" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Nom du personnage / PSN *</label>
+                        <input id="oath-member-name" type="text" required placeholder="Ex: Wyatt Morgan" class="w-full px-3 py-2 rounded-lg bg-white border border-stone-400 text-sm focus:outline-none focus:border-amber-900" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Spécialité choisie *</label>
+                        <select id="oath-member-specialty" class="w-full px-3 py-2 rounded-lg bg-white border border-stone-400 text-sm focus:outline-none focus:border-amber-900">
+                            <option value="Chasseur de Primes Assermenté">Chasseur de Primes Assermenté</option>
+                            <option value="Tireur d'Élite">Tireur d'Élite (Sharpshooter)</option>
+                            <option value="Avant-Garde / Éclaireur">Avant-Garde / Éclaireur</option>
+                            <option value="Appui Lourd">Appui Lourd (Breacher)</option>
+                            <option value="As de la Gâchette">As de la Gâchette</option>
+                            <option value="Pisteur des Plaines">Pisteur des Plaines &amp; Montagnes</option>
+                            <option value="Intendant & Convois">Intendant &amp; Convois</option>
+                            <option value="Médecin de Campagne">Médecin de Campagne</option>
+                            <option value="Agent sous Couverture">Agent Fédéral sous Couverture</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Monture principale *</label>
+                        <input id="oath-member-horse" type="text" required placeholder="Ex: Mustang, Turkoman..." class="w-full px-3 py-2 rounded-lg bg-white border border-stone-400 text-sm focus:outline-none focus:border-amber-900" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Arme favorite *</label>
+                        <input id="oath-member-weapon" type="text" required placeholder="Ex: Revolver Navy, Lancaster..." class="w-full px-3 py-2 rounded-lg bg-white border border-stone-400 text-sm focus:outline-none focus:border-amber-900" />
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Devise personnelle</label>
+                    <input id="oath-member-motto" type="text" placeholder="Ex: Fidèle à l'étoile, rapide à la gâchette." class="w-full px-3 py-2 rounded-lg bg-white border border-stone-400 text-sm focus:outline-none focus:border-amber-900" />
+                </div>
+
+                <label class="flex items-start gap-2 pt-1 cursor-pointer select-none">
+                    <input id="oath-pledge-check" type="checkbox" required class="mt-0.5 accent-amber-900 w-4 h-4 cursor-pointer" />
+                    <span class="text-xs font-semibold text-stone-800">
+                        Je prête serment d'allégeance en tant qu'<strong>U.S. Marshal Adjoint</strong> dans le détachement du Marshal Randall.
+                    </span>
+                </label>
+
+                <div class="flex justify-end gap-2 pt-2 border-t ink-border">
+                    <button type="button" onclick="closeOathModal()" class="px-4 py-2 rounded-xl bg-stone-300 hover:bg-stone-400 text-stone-900 text-xs font-bold uppercase cursor-pointer">
+                        Annuler
+                    </button>
+                    <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-stone-950 hover:bg-red-950 text-amber-100 text-xs font-bold uppercase tracking-wider shadow cursor-pointer">
+                        <i class="fa-solid fa-star text-amber-400"></i> Signer &amp; Rejoindre
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification flottante (Toast) -->
+    <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-stone-950 text-amber-100 text-xs font-semibold shadow-xl border border-amber-800/50 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-amber-400"></i>
+        <span id="toast-message">Sauvegardé</span>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'au_nom_de_la_loi_rdr2_ps4_v5';
+        const BADGE_PHOTO_KEY = 'au_nom_de_la_loi_badge_photo_v1';
+        const BADGE_REL_PATH_KEY = 'au_nom_de_la_loi_badge_rel_path_v1';
+        const PORTRAIT_PHOTO_KEY = 'au_nom_de_la_loi_portrait_photo_v1';
+        const OFFICE_PHOTOS_LIST_KEY = 'au_nom_de_la_loi_office_photos_list_v1';
+        const LAST_OFFICE_INDEX_KEY = 'au_nom_de_la_loi_last_office_idx_v1';
+        const LAST_BANNER_SRC_KEY = 'au_nom_de_la_loi_last_banner_src_v1';
+        const SECOND_BADGE_PHOTO_KEY = 'au_nom_de_la_loi_second_badge_v2';
+        const PAGE_SNAPSHOT_KEY = 'au_nom_de_la_loi_page_snapshot_v1';
+        const FORUM_MARSHAL_UNLOCK_KEY = 'au_nom_de_la_loi_forum_marshal_unlocked_v1';
+        const FORUM_MARSHAL_PASSCODE = 'randall1899';
+        const IDB_NAME = 'MarshalRandallVaultDB';
+        const IDB_STORE = 'badgeAssets';
+
+        const DEFAULT_QUOTES = [
+            "« Wanted — Dead or Alive. Un contrat accepté est mené à terme proprement, sans bruit inutile. »",
+            "« Je m'appelle Randall. Je cherche un homme. » — J. Randall",
+            "« Je ne suis pas là pour m'enrichir à ce point… juste pour toucher ce qui m'est dû. » — J. Randall",
+            "« Je m'occupe uniquement de mon propre territoire. » — J. Randall",
+            "« Si quelqu'un me donne une arme, je n'en aurai pas besoin longtemps. » — J. Randall",
+            "« Pourquoi faut-il que ces types débarquent toujours en ville à l'heure du dîner ? » — J. Randall",
+            "« J'attends, c'est tout. » — J. Randall"
+        ];
+
+        const DEFAULT_STATE = {
+            quoteIndex: 0,
+            members: [
+                { id: 1, name: "Marshal Randall", role: "U.S. Marshal • Chef du Détachement", horse: "Pur-sang Arabe Noir", weapon: "Carabine Mare's Leg / Lancaster", motto: "La loi passe, quoi qu'il en coûte." },
+                { id: 2, name: "Adjoint Miller", role: "U.S. Marshal Adjoint • Bras Droit & Éclaireur", horse: "Missouri Fox Trotter", weapon: "Revolver Navy & Fusil Springfield", motto: "Toujours une longueur d'avance." },
+                { id: 3, name: "Doc Holliday", role: "U.S. Marshal Adjoint • Tireur d'Élite", horse: "Turkoman Baie", weapon: "Fusil Carcano", motto: "Un seul coup suffit." },
+                { id: 4, name: "Ranger Boone", role: "U.S. Marshal Adjoint • Pisteur des Plaines", horse: "Mustang Tigre", weapon: "Arc & Carabine Evans", motto: "Aucune trace ne m'échappe." },
+                { id: 5, name: "Shérif Vance", role: "U.S. Marshal Adjoint • Appui Lourd", horse: "Breton Gris Acier", weapon: "Fusil à pompe semi-automatique", motto: "On tient la ligne." },
+                { id: 6, name: "Calamity Jane", role: "U.S. Marshal Adjoint • Avant-Garde", horse: "Nokota Bleu Rouan", weapon: "Double Revolver Schofield", motto: "Plus vite que l'éclair." },
+                { id: 7, name: "Silas Cole", role: "U.S. Marshal Adjoint • Intendant & Convois", horse: "Kladruber Crème", weapon: "Fusil à verrou", motto: "Le chariot arrive toujours à bon port." },
+                { id: 8, name: "Kid Garrett", role: "U.S. Marshal Adjoint • Chasseur de Primes", horse: "Criollo", weapon: "Revolver LeMat", motto: "Mort ou vif, la prime est à nous." }
+            ],
+            bounties: [
+                { id: 101, target: "Red Ben Clempson", region: "New Austin / Tumbleweed", status: "Capture Vivante Exigée" },
+                { id: 102, target: "Yukon Nikoli Borodin", region: "West Elizabeth / Strawberry", status: "Mort ou Vif" }
+            ],
+            logs: [
+                {
+                    id: 201,
+                    title: "Patrouille fédérale à Valentine",
+                    author: "Marshal Randall",
+                    date: "1899",
+                    body: "Installation du campement et vérification des avis de recherche auprès du bureau du shérif."
+                }
+            ],
+            forumTopics: [
+                {
+                    id: 301,
+                    title: "Rassemblement du détachement & primes légendaires",
+                    category: "Sessions PS4",
+                    author: "Marshal Randall",
+                    date: "1899",
+                    pinned: true,
+                    body: "Avis à tous les membres : signalez ici vos disponibilités de la semaine pour lancer les chasses légendaires à 5 étoiles et les escortes de convois.",
+                    replies: [
+                        {
+                            id: 3011,
+                            author: "Adjoint Miller",
+                            date: "1899",
+                            body: "Présent en selle dès 20h30, chevaux préparés et munitions express chargées."
+                        }
+                    ]
+                },
+                {
+                    id: 302,
+                    title: "Cartes de compétences & arsenal recommandé en mission",
+                    category: "Tactiques & Équipement",
+                    author: "Doc Holliday",
+                    date: "1899",
+                    pinned: false,
+                    body: "Pour les captures vivantes sans bavure : privilégiez le lasso renforcé, les bolas et des cartes axées sur la précision et la résistance.",
+                    replies: []
+                }
+            ]
+        };
+
+        let activeForumCategory = 'Toutes';
+        let openForumTopicId = 301;
+        let isMarshalForumUnlocked = (function loadForumMarshalAccess() {
+            try {
+                return sessionStorage.getItem(FORUM_MARSHAL_UNLOCK_KEY) === 'true';
+            } catch (e) {
+                return false;
+            }
+        })();
+
+        let appState = (function loadInitialState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('au_nom_de_la_loi_rdr2_ps4_v4');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.members)) {
+                        parsed.members.forEach((m, idx) => {
+                            if (m && typeof m.role === 'string') {
+                                if (m.role.includes('Chef de Troupe')) {
+                                    m.role = m.role.replace('Chef de Troupe', 'Chef du Détachement');
+                                }
+                                if (idx > 0 && !m.role.toLowerCase().includes('u.s. marshal adjoint')) {
+                                    m.role = 'U.S. Marshal Adjoint • ' + m.role;
+                                }
+                            }
+                        });
+                        if (!Array.isArray(parsed.forumTopics)) {
+                            parsed.forumTopics = JSON.parse(JSON.stringify(DEFAULT_STATE.forumTopics));
+                        }
+                        return parsed;
+                    }
+                }
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        })();
+
+        function saveBadgeToIndexedDB(dataUrl) {
+            try {
+                if (!window.indexedDB) return;
+                const req = indexedDB.open(IDB_NAME, 1);
+                req.onupgradeneeded = function (e) {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(IDB_STORE)) {
+                        db.createObjectStore(IDB_STORE);
+                    }
+                };
+                req.onsuccess = function (e) {
+                    const db = e.target.result;
+                    const tx = db.transaction(IDB_STORE, 'readwrite');
+                    tx.objectStore(IDB_STORE).put(dataUrl, BADGE_PHOTO_KEY);
+                };
+            } catch (e) {}
+        }
+
+        function loadBadgeFromIndexedDB(callback) {
+            try {
+                if (!window.indexedDB) {
+                    callback(null);
+                    return;
+                }
+                const req = indexedDB.open(IDB_NAME, 1);
+                req.onupgradeneeded = function (e) {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(IDB_STORE)) {
+                        db.createObjectStore(IDB_STORE);
+                    }
+                };
+                req.onsuccess = function (e) {
+                    const db = e.target.result;
+                    const tx = db.transaction(IDB_STORE, 'readonly');
+                    const getReq = tx.objectStore(IDB_STORE).get(BADGE_PHOTO_KEY);
+                    getReq.onsuccess = function () {
+                        callback(getReq.result || null);
+                    };
+                    getReq.onerror = function () {
+                        callback(null);
+                    };
+                };
+                req.onerror = function () {
+                    callback(null);
+                };
+            } catch (e) {
+                callback(null);
+            }
+        }
+
+        function clearBadgeFromIndexedDB() {
+            try {
+                if (!window.indexedDB) return;
+                const req = indexedDB.open(IDB_NAME, 1);
+                req.onsuccess = function (e) {
+                    const db = e.target.result;
+                    if (db.objectStoreNames.contains(IDB_STORE)) {
+                        const tx = db.transaction(IDB_STORE, 'readwrite');
+                        tx.objectStore(IDB_STORE).delete(BADGE_PHOTO_KEY);
+                    }
+                };
+            } catch (e) {}
+        }
+
+        function getLockedBadgePhoto() {
+            if (window.__userBadgeExplicitlyCleared) return null;
+            if (window.__userLockedBadgeUrl && window.__userLockedBadgeUrl.startsWith('data:image/')) {
+                return window.__userLockedBadgeUrl;
+            }
+            try {
+                const stored = localStorage.getItem(BADGE_PHOTO_KEY);
+                if (stored && stored.startsWith('data:image/')) return stored;
+            } catch (e) {}
+            try {
+                if (typeof window.name === 'string' && window.name.startsWith('data:image/')) {
+                    return window.name;
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function applySavedBadgePhoto(dataUrl) {
+            const img = document.getElementById('custom-badge-photo');
+            const placeholder = document.getElementById('default-badge-canvas');
+            const lockBadge = document.getElementById('badge-lock-indicator');
+            const clearBtn = document.getElementById('badge-clear-btn');
+            if (img && dataUrl) {
+                img.src = dataUrl;
+                img.classList.remove('hidden');
+            }
+            if (placeholder) placeholder.classList.add('hidden');
+            if (lockBadge) lockBadge.classList.remove('hidden');
+            if (clearBtn) clearBtn.classList.remove('hidden');
+        }
+
+        function saveCurrentPageSnapshot(badgeUrl) {
+            try {
+                localStorage.setItem(PAGE_SNAPSHOT_KEY, JSON.stringify({
+                    appState: appState,
+                    badgePhoto: badgeUrl || getLockedBadgePhoto() || null
+                }));
+            } catch (e) {}
+        }
+
+        function restorePageSnapshotIfNeeded() {
+            try {
+                const raw = localStorage.getItem(PAGE_SNAPSHOT_KEY);
+                if (!raw) return;
+                const snap = JSON.parse(raw);
+                if (!localStorage.getItem(STORAGE_KEY) && snap.appState) {
+                    appState = snap.appState;
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                }
+                if (!getLockedBadgePhoto() && snap.badgePhoto && snap.badgePhoto.startsWith('data:image/')) {
+                    window.__userLockedBadgeUrl = snap.badgePhoto;
+                }
+            } catch (e) {}
+        }
+
+        function removeWhiteBackgroundFromCanvas(canvas) {
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            const imgData = ctx.getImageData(0, 0, w, h);
+            const data = imgData.data;
+            const visited = new Uint8Array(w * h);
+            const queue = new Int32Array(w * h);
+            let head = 0;
+            let tail = 0;
+
+            function isBackgroundPixel(idx) {
+                const p = idx * 4;
+                const r = data[p], g = data[p + 1], b = data[p + 2];
+                const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                const sat = Math.max(r, g, b) - Math.min(r, g, b);
+                return lum > 175 && sat < 18;
+            }
+
+            function enqueue(x, y) {
+                if (x < 0 || x >= w || y < 0 || y >= h) return;
+                const idx = y * w + x;
+                if (visited[idx]) return;
+                visited[idx] = 1;
+                if (isBackgroundPixel(idx)) {
+                    queue[tail++] = idx;
+                }
+            }
+
+            for (let x = 0; x < w; x++) {
+                enqueue(x, 0);
+                enqueue(x, h - 1);
+            }
+            for (let y = 0; y < h; y++) {
+                enqueue(0, y);
+                enqueue(w - 1, y);
+            }
+
+            while (head < tail) {
+                const idx = queue[head++];
+                data[idx * 4 + 3] = 0;
+                const x = idx % w;
+                const y = (idx - x) / w;
+                enqueue(x + 1, y);
+                enqueue(x - 1, y);
+                enqueue(x, y + 1);
+                enqueue(x, y - 1);
+            }
+
+            const cx = w * 0.5;
+            const cy = h * 0.5;
+            const innerRadiusSq = Math.pow(Math.min(w, h) * 0.16, 2);
+            for (let y = 0; y < h; y++) {
+                for (let x = 0; x < w; x++) {
+                    const idx = y * w + x;
+                    if (visited[idx]) continue;
+                    const dx = x - cx;
+                    const dy = y - cy;
+                    if (dx * dx + dy * dy > innerRadiusSq) continue;
+                    const p = idx * 4;
+                    const r = data[p], g = data[p + 1], b = data[p + 2];
+                    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                    const sat = Math.max(r, g, b) - Math.min(r, g, b);
+                    if (lum > 182 && sat < 16) {
+                        data[p + 3] = 0;
+                    }
+                }
+            }
+
+            ctx.putImageData(imgData, 0, 0);
+        }
+
+        function convertBadgeImageToTransparentPng(rawUrl, callback) {
+            const probe = new Image();
+            probe.onload = function () {
+                try {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 900;
+                    const scale = Math.min(1, maxDim / Math.max(probe.naturalWidth || 1, probe.naturalHeight || 1));
+                    canvas.width = Math.round((probe.naturalWidth || 500) * scale);
+                    canvas.height = Math.round((probe.naturalHeight || 500) * scale);
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(probe, 0, 0, canvas.width, canvas.height);
+                    removeWhiteBackgroundFromCanvas(canvas);
+                    callback(canvas.toDataURL('image/png'));
+                } catch (err) {
+                    callback(rawUrl);
+                }
+            };
+            probe.onerror = function () {
+                callback(rawUrl);
+            };
+            probe.src = rawUrl;
+        }
+
+        function applySecondMarshalBadge(dataUrl) {
+            const img = document.getElementById('second-marshal-badge-photo');
+            const placeholder = document.getElementById('second-marshal-badge-placeholder');
+            if (img && dataUrl) {
+                img.src = dataUrl;
+                img.classList.remove('hidden');
+            }
+            if (placeholder) placeholder.classList.add('hidden');
+        }
+
+        function handleSecondBadgeFileSelect(event) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const rawUrl = e.target.result;
+                convertBadgeImageToTransparentPng(rawUrl, function (cleanPngUrl) {
+                    applySecondMarshalBadge(cleanPngUrl);
+                    try { localStorage.setItem(SECOND_BADGE_PHOTO_KEY, cleanPngUrl); } catch (err) {}
+                    showToast('Étoile U.S. Marshal détourée en PNG transparent !');
+                });
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function initSecondMarshalBadge() {
+            const img = document.getElementById('second-marshal-badge-photo');
+            const placeholder = document.getElementById('second-marshal-badge-placeholder');
+            try {
+                localStorage.removeItem('au_nom_de_la_loi_second_badge_v1');
+                const saved = localStorage.getItem(SECOND_BADGE_PHOTO_KEY);
+                if (saved && saved.startsWith('data:image/')) {
+                    convertBadgeImageToTransparentPng(saved, function (cleanPngUrl) {
+                        applySecondMarshalBadge(cleanPngUrl);
+                        try { localStorage.setItem(SECOND_BADGE_PHOTO_KEY, cleanPngUrl); } catch (err) {}
+                    });
+                    return;
+                }
+            } catch (e) {}
+
+            if (img && window.location.protocol === 'file:') {
+                const candidates = [
+                    'IMAGES/etoile_us_marshal.png',
+                    'IMAGES/etoile_us_marshal.jpg',
+                    'IMAGES/1000029117.png',
+                    'IMAGES/1000029117.jpg',
+                    'images/1000029117.jpg'
+                ];
+                let i = 0;
+                function tryNext() {
+                    if (i >= candidates.length) {
+                        img.classList.add('hidden');
+                        if (placeholder) placeholder.classList.remove('hidden');
+                        return;
+                    }
+                    const src = candidates[i++];
+                    const loader = new Image();
+                    loader.onload = function () {
+                        applySecondMarshalBadge(src);
+                    };
+                    loader.onerror = tryNext;
+                    loader.src = src;
+                }
+                tryNext();
+            }
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const label = document.getElementById('toast-message');
+            if (!box || !label) return;
+            label.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 2600);
+        }
+
+        function copyBadgeSyncCode() {
+            const photo = getLockedBadgePhoto();
+            if (!photo) {
+                showToast("Choisissez d'abord votre étoile en haut à gauche.");
+                return;
+            }
+            const tempArea = document.createElement('textarea');
+            tempArea.value = photo;
+            tempArea.style.position = 'fixed';
+            tempArea.style.opacity = '0';
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Code de l’étoile copié ! Collez-le sur votre PC.');
+            } catch (e) {
+                showToast('Utilisez le bouton Exporter pour PC (.html).');
+            }
+            tempArea.remove();
+        }
+
+        function toggleBadgePasteBox() {
+            const box = document.getElementById('badge-paste-container');
+            if (box) box.classList.toggle('hidden');
+        }
+
+        function applyBadgeSyncCode() {
+            const input = document.getElementById('badge-sync-input');
+            const code = input ? input.value.trim() : '';
+            if (!code || !code.startsWith('data:image/')) {
+                showToast('Code d’étoile invalide.');
+                return;
+            }
+            lockBadgeImageUrl(code);
+            input.value = '';
+            toggleBadgePasteBox();
+            showToast('Étoile synchronisée et verrouillée sur ce PC !');
+        }
+
+        function exportStandalonePageForPC() {
+            try {
+                const lockedPhoto = getLockedBadgePhoto();
+                const docClone = document.documentElement.cloneNode(true);
+
+                const bootstrapScript = document.createElement('script');
+                const payload = {
+                    storageKey: STORAGE_KEY,
+                    appState: appState,
+                    badgeKey: BADGE_PHOTO_KEY,
+                    badgePhoto: lockedPhoto || null,
+                    snapshotKey: PAGE_SNAPSHOT_KEY
+                };
+                bootstrapScript.textContent = `
+                    (function() {
+                        try {
+                            const data = ${JSON.stringify(payload)};
+                            if (!localStorage.getItem(data.storageKey)) {
+                                localStorage.setItem(data.storageKey, JSON.stringify(data.appState));
+                            }
+                            if (data.badgePhoto && !localStorage.getItem(data.badgeKey)) {
+                                localStorage.setItem(data.badgeKey, data.badgePhoto);
+                            }
+                        } catch (e) {}
+                    })();
+                `;
+                const headEl = docClone.querySelector('head');
+                if (headEl) headEl.insertBefore(bootstrapScript, headEl.firstChild);
+
+                const htmlContent = '<!DOCTYPE html>\n' + docClone.outerHTML;
+                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'Au_Nom_De_La_Loi_Marshal_Randall_PC.html';
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 2000);
+                showToast('Fichier autonome prêt pour votre PC !');
+            } catch (err) {
+                showToast('Erreur lors de l’exportation PC.');
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        const PC_BANNER_IMAGES = [
+            'IMAGES/Images_horizontales_PC/rdo_bloodmoney_desktop.jpg',
+            'IMAGES/Images_horizontales_PC/rdo_bountyhunters_desktop.jpg',
+            'IMAGES/Images_horizontales_PC/rdr2_moonshiners_desktop.jpg',
+            'IMAGES/Images_horizontales_PC/rdr2_naturalist_desktop.jpg',
+            'IMAGES/Images_horizontales_PC/rdr2_officialart_3840x2160.jpg',
+            'IMAGES/Images_horizontales_PC/rdr2_officialart2_desktop.jpg',
+            'IMAGES/Images_horizontales_PC/rdr2_rdo_frontierpursuits_desktop.jpg',
+            'IMAGES/Images_horizontales_PC/rdr2_rdo_officialart_desktop.jpg',
+            'IMAGES/Images_horizontales_PC/rdr2_rdr2_3840x2160.jpg'
+        ];
+
+        const MOBILE_BANNER_IMAGES = [
+            'IMAGES/Images_verticales_Mobile/rdo_bloodmoney_mobile.jpg',
+            'IMAGES/Images_verticales_Mobile/rdo_bountyhunters_mobile.jpg',
+            'IMAGES/Images_verticales_Mobile/rdr2_moonshiners_mobile.jpg',
+            'IMAGES/Images_verticales_Mobile/rdr2_naturalist_mobile.jpg',
+            'IMAGES/Images_verticales_Mobile/rdr2_officialart_1440x2560.jpg',
+            'IMAGES/Images_verticales_Mobile/rdr2_officialart2_mobile.jpg',
+            'IMAGES/Images_verticales_Mobile/rdr2_rdo_frontierpursuits_mobile.jpg',
+            'IMAGES/Images_verticales_Mobile/rdr2_rdo_officialart_mobile.jpg',
+            'IMAGES/Images_verticales_Mobile/rdr2_rdr2_1440x2560.jpg'
+        ];
+
+        let __lastBannerDeviceType = null;
+        let __lastBannerSrc = null;
+        let __uploadedBannerUrls = { desktop: [], mobile: [] };
+
+        function handleManualBannerImagesSelect(event) {
+            const files = event && event.target && event.target.files ? Array.from(event.target.files) : [];
+            if (!files.length) return;
+            __uploadedBannerUrls = { desktop: [], mobile: [] };
+            let loadedCount = 0;
+
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const dataUrl = e.target.result;
+                    const probe = new Image();
+                    probe.onload = function () {
+                        if (probe.height > probe.width) {
+                            __uploadedBannerUrls.mobile.push(dataUrl);
+                        } else {
+                            __uploadedBannerUrls.desktop.push(dataUrl);
+                        }
+                        loadedCount++;
+                        if (loadedCount === files.length) {
+                            loadRandomBottomBanner();
+                            showToast(`${files.length} visuel(s) chargé(s) (image fixe pendant la lecture) !`);
+                        }
+                    };
+                    probe.src = dataUrl;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function showBannerImageElement(src, labelText) {
+            const img = document.getElementById('random-banner-img');
+            const fallback = document.getElementById('banner-fallback-poster');
+            const caption = document.getElementById('banner-caption-label');
+            if (!img) return;
+            img.style.opacity = '0.35';
+            setTimeout(() => {
+                img.src = src;
+                img.classList.remove('hidden');
+                img.style.opacity = '1';
+                if (fallback) fallback.classList.add('hidden');
+                if (caption && labelText) {
+                    caption.innerHTML = `<i class="fa-solid fa-star text-amber-400"></i> ${escapeHtml(labelText)}`;
+                }
+            }, 140);
+        }
+
+        function loadRandomBottomBanner() {
+            const img = document.getElementById('random-banner-img');
+            const fallback = document.getElementById('banner-fallback-poster');
+            if (!img) return;
+
+            const isMobile = window.innerWidth < 768;
+            __lastBannerDeviceType = isMobile ? 'mobile' : 'desktop';
+
+            try {
+                if (!__lastBannerSrc) {
+                    __lastBannerSrc = localStorage.getItem(LAST_BANNER_SRC_KEY) || null;
+                }
+            } catch (e) {}
+
+            const customPool = isMobile
+                ? (__uploadedBannerUrls.mobile.length ? __uploadedBannerUrls.mobile : __uploadedBannerUrls.desktop)
+                : (__uploadedBannerUrls.desktop.length ? __uploadedBannerUrls.desktop : __uploadedBannerUrls.mobile);
+
+            if (customPool.length > 0) {
+                let candidates = customPool.filter(src => src !== __lastBannerSrc);
+                if (!candidates.length) candidates = customPool;
+                const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+                __lastBannerSrc = chosen;
+                try { localStorage.setItem(LAST_BANNER_SRC_KEY, chosen); } catch (e) {}
+                showBannerImageElement(chosen, isMobile ? 'Format Mobile • Red Dead Online' : 'Format PC / Tablette • Red Dead Online');
+                return;
+            }
+
+            const pool = isMobile ? MOBILE_BANNER_IMAGES : PC_BANNER_IMAGES;
+            if (!pool.length) return;
+
+            let candidates = pool.filter(src => src !== __lastBannerSrc);
+            if (!candidates.length) candidates = pool;
+            const chosenSrc = candidates[Math.floor(Math.random() * candidates.length)];
+            __lastBannerSrc = chosenSrc;
+            try { localStorage.setItem(LAST_BANNER_SRC_KEY, chosenSrc); } catch (e) {}
+
+            const preloader = new Image();
+            preloader.onload = function () {
+                const fileName = chosenSrc.split('/').pop();
+                showBannerImageElement(chosenSrc, `Red Dead Online • ${fileName}`);
+            };
+            preloader.onerror = function () {
+                const altSrc = '../' + chosenSrc;
+                const altLoader = new Image();
+                altLoader.onload = function () {
+                    const fileName = altSrc.split('/').pop();
+                    showBannerImageElement(altSrc, `Red Dead Online • ${fileName}`);
+                };
+                altLoader.onerror = function () {
+                    img.classList.add('hidden');
+                    if (fallback) fallback.classList.remove('hidden');
+                };
+                altLoader.src = altSrc;
+            };
+            preloader.src = chosenSrc;
+        }
+
+        function syncSubtitleWidthToTitle() {
+            const titleEl = document.getElementById('main-western-title');
+            const subSpan = document.getElementById('main-western-subtitle-text');
+            if (!titleEl || !subSpan) return;
+
+            subSpan.style.transform = 'none';
+            const titleWidth = titleEl.getBoundingClientRect().width;
+            const subWidth = subSpan.getBoundingClientRect().width;
+            if (titleWidth > 0 && subWidth > 0) {
+                const ratio = titleWidth / subWidth;
+                subSpan.style.transform = `scaleX(${ratio.toFixed(4)})`;
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            syncSubtitleWidthToTitle();
+            const currentType = window.innerWidth < 768 ? 'mobile' : 'desktop';
+            if (__lastBannerDeviceType && currentType !== __lastBannerDeviceType) {
+                loadRandomBottomBanner();
+            }
+        });
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                saveCurrentPageSnapshot();
+            } catch (e) {}
+        }
+
+        function getSavedLocalBadgeRelativePath() {
+            try {
+                return localStorage.getItem(BADGE_REL_PATH_KEY) || 'images/etoile.png';
+            } catch (e) {
+                return 'images/etoile.png';
+            }
+        }
+
+        function saveLocalBadgeRelativePath() {
+            const input = document.getElementById('local-badge-path-input');
+            const val = input ? input.value.trim() : 'images/etoile.png';
+            try {
+                localStorage.setItem(BADGE_REL_PATH_KEY, val || 'images/etoile.png');
+                showToast('Chemin de l’étoile enregistré : ' + (val || 'images/etoile.png'));
+            } catch (e) {}
+        }
+
+        function lockBadgeImageUrl(dataUrl) {
+            if (!dataUrl || !dataUrl.startsWith('data:image/')) return;
+            window.__userBadgeExplicitlyCleared = false;
+            window.__userLockedBadgeUrl = dataUrl;
+            try { localStorage.setItem(BADGE_PHOTO_KEY, dataUrl); } catch (e) {}
+            try { window.name = dataUrl; } catch (e) {}
+            saveBadgeToIndexedDB(dataUrl);
+            saveCurrentPageSnapshot(dataUrl);
+            applySavedBadgePhoto(dataUrl);
+        }
+
+        function handleBadgeFileSelect(event) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const rawUrl = e.target.result;
+                const probe = new Image();
+                probe.onload = function () {
+                    try {
+                        const canvas = document.createElement('canvas');
+                        const maxDim = 900;
+                        const scale = Math.min(1, maxDim / Math.max(probe.naturalWidth || 1, probe.naturalHeight || 1));
+                        canvas.width = Math.round((probe.naturalWidth || 500) * scale);
+                        canvas.height = Math.round((probe.naturalHeight || 500) * scale);
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(probe, 0, 0, canvas.width, canvas.height);
+                        removeWhiteBackgroundFromCanvas(canvas);
+                        lockBadgeImageUrl(canvas.toDataURL('image/png'));
+                    } catch (err) {
+                        lockBadgeImageUrl(rawUrl);
+                    }
+                    showToast('Étoile du Marshal verrouillée !');
+                };
+                probe.src = rawUrl;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeBadgePhoto() {
+            window.__userBadgeExplicitlyCleared = true;
+            window.__userLockedBadgeUrl = null;
+            try { localStorage.removeItem(BADGE_PHOTO_KEY); } catch (e) {}
+            clearBadgeFromIndexedDB();
+            const img = document.getElementById('custom-badge-photo');
+            const placeholder = document.getElementById('default-badge-canvas');
+            const lockBadge = document.getElementById('badge-lock-indicator');
+            const clearBtn = document.getElementById('badge-clear-btn');
+            if (img) {
+                img.src = '';
+                img.classList.add('hidden');
+            }
+            if (placeholder) placeholder.classList.remove('hidden');
+            if (lockBadge) lockBadge.classList.add('hidden');
+            if (clearBtn) clearBtn.classList.add('hidden');
+            showToast('Emplacement de l’étoile réinitialisé.');
+        }
+
+        function cleanAlreadyLockedBadgeIfNeeded() {}
+
+        function renderDefaultMarshalBadge() {
+            if (window.location.protocol === 'file:') {
+                const relPath = getSavedLocalBadgeRelativePath();
+                const candidates = [relPath, 'IMAGES/etoile.png', 'images/etoile.png', 'IMAGES/1000029118.jpg'];
+                let i = 0;
+                function tryLoad() {
+                    if (i >= candidates.length) return;
+                    const src = candidates[i++];
+                    const loader = new Image();
+                    loader.onload = function () {
+                        const img = document.getElementById('custom-badge-photo');
+                        const placeholder = document.getElementById('default-badge-canvas');
+                        if (img) {
+                            img.src = src;
+                            img.classList.remove('hidden');
+                        }
+                        if (placeholder) placeholder.classList.add('hidden');
+                    };
+                    loader.onerror = tryLoad;
+                    loader.src = src;
+                }
+                tryLoad();
+            }
+        }
+
+        function applyPortraitPhoto(dataUrl) {
+            const img = document.getElementById('marshal-portrait-photo');
+            const placeholder = document.getElementById('marshal-portrait-placeholder');
+            const clearBtn = document.getElementById('portrait-clear-btn');
+            if (img && dataUrl) {
+                img.src = dataUrl;
+                img.classList.remove('hidden');
+            }
+            if (placeholder) placeholder.classList.add('hidden');
+            if (clearBtn) clearBtn.classList.remove('hidden');
+        }
+
+        function handlePortraitFileSelect(event) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const url = e.target.result;
+                applyPortraitPhoto(url);
+                try { localStorage.setItem(PORTRAIT_PHOTO_KEY, url); } catch (err) {}
+                showToast('Portrait N&B du Marshal ajouté à la Gazette !');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removePortraitPhoto() {
+            try { localStorage.removeItem(PORTRAIT_PHOTO_KEY); } catch (e) {}
+            const img = document.getElementById('marshal-portrait-photo');
+            const placeholder = document.getElementById('marshal-portrait-placeholder');
+            const clearBtn = document.getElementById('portrait-clear-btn');
+            if (img) { img.src = ''; img.classList.add('hidden'); }
+            if (placeholder) placeholder.classList.remove('hidden');
+            if (clearBtn) clearBtn.classList.add('hidden');
+        }
+
+        function initPortraitPhoto() {
+            try {
+                const saved = localStorage.getItem(PORTRAIT_PHOTO_KEY);
+                if (saved && saved.startsWith('data:image/')) {
+                    applyPortraitPhoto(saved);
+                    return;
+                }
+            } catch (e) {}
+            if (window.location.protocol === 'file:') {
+                const candidates = ['IMAGES/portrait_randall.jpg', 'IMAGES/portrait_randall.png', 'IMAGES/randall.jpg'];
+                let i = 0;
+                function tryNext() {
+                    if (i >= candidates.length) return;
+                    const src = candidates[i++];
+                    const loader = new Image();
+                    loader.onload = () => applyPortraitPhoto(src);
+                    loader.onerror = tryNext;
+                    loader.src = src;
+                }
+                tryNext();
+            }
+        }
+
+        function convertUncleSamToTransparentPng(rawUrl, callback) {
+            const probe = new Image();
+            probe.onload = function () {
+                try {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 1100;
+                    const scale = Math.min(1, maxDim / Math.max(probe.naturalWidth || 1, probe.naturalHeight || 1));
+                    canvas.width = Math.round((probe.naturalWidth || 600) * scale);
+                    canvas.height = Math.round((probe.naturalHeight || 800) * scale);
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(probe, 0, 0, canvas.width, canvas.height);
+
+                    const w = canvas.width;
+                    const h = canvas.height;
+                    const imgData = ctx.getImageData(0, 0, w, h);
+                    const data = imgData.data;
+
+                    // Détourage des zones claires et du fond rectangulaire extérieur autour de la gravure
+                    const visitedBg = new Uint8Array(w * h);
+                    const queueBg = new Int32Array(w * h);
+                    let qHead = 0;
+                    let qTail = 0;
+
+                    function isRectangularBorderOrLightBg(pxIdx) {
+                        const p = pxIdx * 4;
+                        const pr = data[p], pg = data[p + 1], pb = data[p + 2];
+                        const pl = 0.299 * pr + 0.587 * pg + 0.114 * pb;
+                        const ps = Math.max(pr, pg, pb) - Math.min(pr, pg, pb);
+                        return pl > 142 && ps < 75;
+                    }
+
+                    function pushBg(x, y) {
+                        if (x < 0 || x >= w || y < 0 || y >= h) return;
+                        const idx = y * w + x;
+                        if (visitedBg[idx]) return;
+                        visitedBg[idx] = 1;
+                        if (isRectangularBorderOrLightBg(idx)) {
+                            queueBg[qTail++] = idx;
+                        }
+                    }
+
+                    // Propagation depuis les 4 bords de l'image pour effacer le cadre rectangulaire et le fond clair
+                    for (let x = 0; x < w; x++) {
+                        pushBg(x, 0);
+                        pushBg(x, h - 1);
+                    }
+                    for (let y = 0; y < h; y++) {
+                        pushBg(0, y);
+                        pushBg(w - 1, y);
+                    }
+
+                    while (qHead < qTail) {
+                        const idx = queueBg[qHead++];
+                        data[idx * 4 + 3] = 0;
+                        const x = idx % w;
+                        const y = (idx - x) / w;
+                        pushBg(x + 1, y);
+                        pushBg(x - 1, y);
+                        pushBg(x, y + 1);
+                        pushBg(x, y - 1);
+                    }
+
+                    // Effacement des poches claires isolées (comme entre le chapeau, les bras et le corps)
+                    for (let i = 0; i < data.length; i += 4) {
+                        const r = data[i], g = data[i + 1], b = data[i + 2];
+                        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                        const sat = Math.max(r, g, b) - Math.min(r, g, b);
+                        if (lum >= 210 && sat < 45) {
+                            data[i + 3] = 0;
+                        } else if (lum > 175 && sat < 40) {
+                            const alphaFactor = (210 - lum) / 35;
+                            data[i + 3] = Math.round(data[i + 3] * alphaFactor);
+                        }
+                    }
+
+                    ctx.putImageData(imgData, 0, 0);
+                    callback(canvas.toDataURL('image/png'));
+                } catch (err) {
+                    callback(rawUrl);
+                }
+            };
+            probe.onerror = function () {
+                callback(rawUrl);
+            };
+            probe.src = rawUrl;
+        }
+
+        function applyUncleSamPhoto(src) {
+            const img = document.getElementById('uncle-sam-1899-photo');
+            const placeholder = document.getElementById('uncle-sam-1899-placeholder');
+            const clearBtn = document.getElementById('uncle-sam-clear-btn');
+            if (!img || !src) return;
+
+            convertUncleSamToTransparentPng(src, function (transparentUrl) {
+                img.src = transparentUrl;
+                img.classList.remove('hidden');
+                const foldOverlays = img.parentElement ? img.parentElement.querySelectorAll('[aria-hidden="true"]') : [];
+                foldOverlays.forEach(el => el.classList.remove('hidden'));
+                if (placeholder) placeholder.classList.add('hidden');
+                if (clearBtn) clearBtn.classList.remove('hidden');
+            });
+        }
+
+        function handleUncleSamFileSelect(event) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                applyUncleSamPhoto(e.target.result);
+                showToast('Gravure Oncle Sam (1899) détourée sans fond blanc !');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeUncleSamPhoto() {
+            const img = document.getElementById('uncle-sam-1899-photo');
+            const placeholder = document.getElementById('uncle-sam-1899-placeholder');
+            const clearBtn = document.getElementById('uncle-sam-clear-btn');
+            if (img) {
+                const foldOverlays = img.parentElement ? img.parentElement.querySelectorAll('[aria-hidden="true"]') : [];
+                foldOverlays.forEach(el => el.classList.add('hidden'));
+                img.src = '';
+                img.classList.add('hidden');
+            }
+            if (placeholder) placeholder.classList.remove('hidden');
+            if (clearBtn) clearBtn.classList.add('hidden');
+        }
+
+        function initUncleSamPhoto() {
+            const candidates = [
+                'IMAGES/UncleSam.webp',
+                'IMAGES/UncleSam.png',
+                'IMAGES/UncleSam.jpg',
+                'IMAGES/uncle_sam_1899.jpg',
+                'IMAGES/uncle_sam.png'
+            ];
+            let i = 0;
+            function tryNext() {
+                if (i >= candidates.length) return;
+                const src = candidates[i++];
+                const loader = new Image();
+                loader.onload = () => applyUncleSamPhoto(src);
+                loader.onerror = tryNext;
+                loader.src = src;
+            }
+            tryNext();
+        }
+
+        const DEFAULT_OFFICE_IMAGES = [
+            { src: 'IMAGES/bureau_valentine.jpg', caption: 'Juridiction Fédérale — Poste du Shérif de Valentine (1899).' },
+            { src: 'IMAGES/bureau_blackwater.jpg', caption: 'Juridiction Fédérale — Bureau du Shérif de Blackwater (1899).' },
+            { src: 'IMAGES/bureau_rhodes.jpg', caption: 'Juridiction Fédérale — Poste du Shérif de Rhodes (1899).' }
+        ];
+
+        function applyOfficePhoto(src, caption) {
+            const img = document.getElementById('office-archive-photo');
+            const placeholder = document.getElementById('office-archive-placeholder');
+            const clearBtn = document.getElementById('office-photo-clear-btn');
+            const capEl = document.getElementById('office-caption-label');
+            if (img && src) {
+                img.src = src;
+                img.classList.remove('hidden');
+                const wearOverlay = img.parentElement ? img.parentElement.querySelector('[aria-hidden="true"]') : null;
+                if (wearOverlay) wearOverlay.classList.remove('hidden');
+            }
+            if (placeholder) placeholder.classList.add('hidden');
+            if (clearBtn) clearBtn.classList.remove('hidden');
+            if (capEl && caption) capEl.textContent = caption;
+        }
+
+        function handleOfficePhotoSelect(event) {
+            const files = event && event.target && event.target.files ? Array.from(event.target.files) : [];
+            if (!files.length) return;
+            const list = [];
+            let done = 0;
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    list.push({
+                        src: e.target.result,
+                        caption: `Archives du Détachement — ${file.name.replace(/\.[^.]+$/, '')} (1899).`
+                    });
+                    done++;
+                    if (done === files.length) {
+                        try { localStorage.setItem(OFFICE_PHOTOS_LIST_KEY, JSON.stringify(list)); } catch (err) {}
+                        const chosen = list[Math.floor(Math.random() * list.length)];
+                        applyOfficePhoto(chosen.src, chosen.caption);
+                        showToast(`${list.length} photo(s) de bureau enregistrée(s) !`);
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function removeOfficePhoto() {
+            try { localStorage.removeItem(OFFICE_PHOTOS_LIST_KEY); } catch (e) {}
+            const img = document.getElementById('office-archive-photo');
+            const placeholder = document.getElementById('office-archive-placeholder');
+            const clearBtn = document.getElementById('office-photo-clear-btn');
+            if (img) {
+                const wearOverlay = img.parentElement ? img.parentElement.querySelector('[aria-hidden="true"]') : null;
+                if (wearOverlay) wearOverlay.classList.add('hidden');
+                img.src = '';
+                img.classList.add('hidden');
+            }
+            if (placeholder) placeholder.classList.remove('hidden');
+            if (clearBtn) clearBtn.classList.add('hidden');
+        }
+
+        function initOfficePhoto() {
+            try {
+                const raw = localStorage.getItem(OFFICE_PHOTOS_LIST_KEY);
+                if (raw) {
+                    const list = JSON.parse(raw);
+                    if (Array.isArray(list) && list.length > 0) {
+                        const lastIdx = parseInt(localStorage.getItem(LAST_OFFICE_INDEX_KEY) || '-1', 10);
+                        let nextIdx = Math.floor(Math.random() * list.length);
+                        if (list.length > 1 && nextIdx === lastIdx) {
+                            nextIdx = (nextIdx + 1) % list.length;
+                        }
+                        localStorage.setItem(LAST_OFFICE_INDEX_KEY, String(nextIdx));
+                        applyOfficePhoto(list[nextIdx].src, list[nextIdx].caption);
+                        return;
+                    }
+                }
+            } catch (e) {}
+
+            if (window.location.protocol === 'file:') {
+                let i = 0;
+                function tryNext() {
+                    if (i >= DEFAULT_OFFICE_IMAGES.length) return;
+                    const item = DEFAULT_OFFICE_IMAGES[i++];
+                    const loader = new Image();
+                    loader.onload = () => applyOfficePhoto(item.src, item.caption);
+                    loader.onerror = tryNext;
+                    loader.src = item.src;
+                }
+                tryNext();
+            }
+        }
+
+        function syncForumAccessUI() {
+            const gate = document.getElementById('forum-marshal-gate');
+            const workspace = document.getElementById('forum-marshal-workspace');
+            if (gate) gate.classList.toggle('hidden', isMarshalForumUnlocked);
+            if (workspace) workspace.classList.toggle('hidden', !isMarshalForumUnlocked);
+        }
+
+        function unlockMarshalForum(event) {
+            event.preventDefault();
+            const input = document.getElementById('forum-marshal-passcode');
+            const code = input ? input.value.trim() : '';
+            if (code === FORUM_MARSHAL_PASSCODE) {
+                isMarshalForumUnlocked = true;
+                try { sessionStorage.setItem(FORUM_MARSHAL_UNLOCK_KEY, 'true'); } catch (e) {}
+                if (input) input.value = '';
+                syncForumAccessUI();
+                renderForum();
+                showToast('Accès Marshal déverrouillé sur cette session.');
+            } else {
+                showToast('Code Marshal incorrect.');
+            }
+        }
+
+        function lockMarshalForum() {
+            isMarshalForumUnlocked = false;
+            try { sessionStorage.removeItem(FORUM_MARSHAL_UNLOCK_KEY); } catch (e) {}
+            syncForumAccessUI();
+            showToast('Forum verrouillé : réservé au Marshal.');
+        }
+
+        function switchTab(tabName) {
+            ['membres', 'activites', 'archives', 'forum', 'parametres'].forEach(name => {
+                const sec = document.getElementById('section-' + name);
+                if (sec) sec.classList.toggle('hidden', name !== tabName);
+            });
+            if (tabName === 'forum') {
+                syncForumAccessUI();
+            }
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const tab = btn.getAttribute('data-tab');
+                const active = tab === tabName;
+                const layoutClasses = tab === 'parametres'
+                    ? 'tab-btn col-span-2 sm:col-span-1 w-full sm:w-auto whitespace-nowrap px-2 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl text-[10px] sm:text-sm font-bold uppercase tracking-normal sm:tracking-wider transition cursor-pointer'
+                    : 'tab-btn w-full sm:w-auto whitespace-nowrap px-2 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl text-[10px] sm:text-sm font-bold uppercase tracking-normal sm:tracking-wider transition cursor-pointer';
+                btn.className = active
+                    ? `${layoutClasses} bg-stone-950 text-amber-100 shadow`
+                    : `${layoutClasses} bg-stone-900/10 hover:bg-stone-900/20 text-stone-900`;
+            });
+        }
+
+        function cycleHeaderQuote() {
+            appState.quoteIndex = ((appState.quoteIndex || 0) + 1) % DEFAULT_QUOTES.length;
+            const quoteEl = document.getElementById('header-quote');
+            if (quoteEl) {
+                quoteEl.textContent = DEFAULT_QUOTES[appState.quoteIndex];
+            }
+            saveState();
+        }
+
+        function compressMemberAvatar(rawUrl, callback) {
+            const probe = new Image();
+            probe.onload = function () {
+                try {
+                    const canvas = document.createElement('canvas');
+                    const size = 260;
+                    canvas.width = size;
+                    canvas.height = size;
+                    const ctx = canvas.getContext('2d');
+                    const srcW = probe.naturalWidth || size;
+                    const srcH = probe.naturalHeight || size;
+                    const minSide = Math.min(srcW, srcH);
+                    const sx = (srcW - minSide) / 2;
+                    const sy = (srcH - minSide) / 2;
+                    ctx.drawImage(probe, sx, sy, minSide, minSide, 0, 0, size, size);
+
+                    const imgData = ctx.getImageData(0, 0, size, size);
+                    const data = imgData.data;
+                    for (let i = 0; i < data.length; i += 4) {
+                        const r = data[i], g = data[i + 1], b = data[i + 2];
+                        let gray = 0.299 * r + 0.587 * g + 0.114 * b;
+                        gray = Math.min(255, Math.max(0, (gray - 128) * 1.12 + 124));
+                        data[i] = Math.min(255, gray * 1.04);
+                        data[i + 1] = Math.min(255, gray * 0.99);
+                        data[i + 2] = Math.min(255, gray * 0.90);
+                    }
+                    ctx.putImageData(imgData, 0, 0);
+
+                    callback(canvas.toDataURL('image/jpeg', 0.86));
+                } catch (e) {
+                    callback(rawUrl);
+                }
+            };
+            probe.onerror = function () {
+                callback(rawUrl);
+            };
+            probe.src = rawUrl;
+        }
+
+        function handleCardMemberAvatarSelect(event, memberId) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                compressMemberAvatar(e.target.result, function (optimizedUrl) {
+                    const idx = appState.members.findIndex(x => x.id === memberId);
+                    if (idx !== -1) {
+                        appState.members[idx].avatar = optimizedUrl;
+                        saveState();
+                        renderMembers();
+                        showToast('Portrait du chasseur enregistré !');
+                    }
+                });
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function setModalAvatarPreview(dataUrl) {
+            const preview = document.getElementById('edit-member-avatar-preview');
+            const icon = document.getElementById('edit-member-avatar-icon');
+            const clearBtn = document.getElementById('edit-member-avatar-clear');
+            const hiddenInput = document.getElementById('edit-member-avatar-data');
+            if (hiddenInput) hiddenInput.value = dataUrl || '';
+            if (dataUrl) {
+                if (preview) {
+                    preview.src = dataUrl;
+                    preview.classList.remove('hidden');
+                }
+                if (icon) icon.classList.add('hidden');
+                if (clearBtn) clearBtn.classList.remove('hidden');
+            } else {
+                if (preview) {
+                    preview.src = '';
+                    preview.classList.add('hidden');
+                }
+                if (icon) icon.classList.remove('hidden');
+                if (clearBtn) clearBtn.classList.add('hidden');
+            }
+        }
+
+        function handleModalMemberAvatarSelect(event) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                compressMemberAvatar(e.target.result, function (optimizedUrl) {
+                    setModalAvatarPreview(optimizedUrl);
+                });
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearModalMemberAvatar() {
+            setModalAvatarPreview('');
+        }
+
+        function renderMembers() {
+            const grid = document.getElementById('members-grid');
+            if (!grid) return;
+            grid.innerHTML = appState.members.map((m, idx) => {
+                const rawParts = String(m.role || '').split('•').map(s => s.trim()).filter(Boolean);
+                let mainGrade = idx === 0 ? 'U.S. Marshal' : 'U.S. Marshal Adjoint';
+                let subSpecialty = '';
+
+                if (rawParts.length > 1) {
+                    mainGrade = rawParts[0];
+                    subSpecialty = rawParts.slice(1).join(' • ');
+                } else if (rawParts.length === 1) {
+                    if (idx === 0) {
+                        mainGrade = 'U.S. Marshal';
+                        subSpecialty = rawParts[0].toLowerCase() === 'u.s. marshal' ? 'Chef du Détachement' : rawParts[0];
+                    } else {
+                        mainGrade = 'U.S. Marshal Adjoint';
+                        subSpecialty = rawParts[0].toLowerCase() === 'u.s. marshal adjoint' ? '' : rawParts[0];
+                    }
+                }
+
+                const roleHtml = subSpecialty
+                    ? `<span class="flex flex-col leading-tight"><span>${escapeHtml(mainGrade)}</span><span class="text-[8.5px] font-semibold tracking-normal text-amber-900/90 mt-0.5">${escapeHtml(subSpecialty)}</span></span>`
+                    : `<span>${escapeHtml(mainGrade)}</span>`;
+
+                const avatarInputId = `member-avatar-input-${m.id}`;
+                const avatarHtml = m.avatar
+                    ? `<img src="${m.avatar}" alt="Portrait de ${escapeHtml(m.name)}" class="w-full h-full object-cover newspaper-photo-bw select-none" />`
+                    : `<div class="w-full h-full flex flex-col items-center justify-center text-amber-950/55 bg-stone-900/10 group-hover/avatar:bg-stone-900/15 transition">
+                           <i class="fa-solid fa-user-tie text-lg sm:text-xl"></i>
+                           <span class="text-[8px] font-bold uppercase tracking-tighter mt-0.5">Visage</span>
+                       </div>`;
+
+                return `
+                <article class="card-parchment rounded-xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition group">
+                    <div class="space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-950/10 text-amber-950 text-[10px] font-bold uppercase tracking-wider">
+                                <i class="fa-solid ${idx === 0 ? 'fa-star text-amber-700' : 'fa-shield-halved'}"></i> ${roleHtml}
+                            </span>
+                            <button type="button" onclick="openEditMemberModal(${m.id})" title="Modifier ce chasseur" class="text-stone-500 hover:text-stone-950 text-xs p-1 cursor-pointer">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-3 pt-0.5">
+                            <label for="${avatarInputId}" title="Cliquer pour placer ou changer le portrait" class="group/avatar relative w-14 h-14 sm:w-16 sm:h-16 rounded-xl border-2 border-amber-950/40 bg-stone-900/5 overflow-hidden shrink-0 cursor-pointer shadow-inner">
+                                ${avatarHtml}
+                                <span class="opacity-0 group-hover/avatar:opacity-100 transition-opacity absolute inset-0 bg-stone-950/55 text-amber-100 flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-camera"></i>
+                                </span>
+                            </label>
+                            <input id="${avatarInputId}" type="file" accept="image/*" class="hidden" onchange="handleCardMemberAvatarSelect(event, ${m.id})" />
+                            <h3 class="font-western text-xl text-stone-950 leading-tight flex-1 min-w-0 break-words">${escapeHtml(m.name)}</h3>
+                        </div>
+                        <div class="text-xs text-stone-800 space-y-1 pt-1 border-t ink-border">
+                            <p><i class="fa-solid fa-horse text-amber-900 w-4"></i> <strong>Monture :</strong> ${escapeHtml(m.horse)}</p>
+                            <p><i class="fa-solid fa-gun text-amber-900 w-4"></i> <strong>Arme :</strong> ${escapeHtml(m.weapon)}</p>
+                        </div>
+                    </div>
+                    <p class="mt-3 pt-2 border-t border-dashed ink-border text-[11px] italic text-stone-700">
+                        « ${escapeHtml(m.motto || 'Au service de la loi.')} »
+                    </p>
+                </article>
+            `;
+            }).join('');
+
+            const tabBtn = document.querySelector('.tab-btn[data-tab="membres"]');
+            if (tabBtn) {
+                tabBtn.innerHTML = `<i class="fa-solid fa-users mr-1 sm:mr-1.5"></i> Membres (${appState.members.length})`;
+            }
+            document.querySelectorAll('.forum-member-select').forEach(sel => {
+                sel.innerHTML = appState.members.map(m => `<option value="${escapeHtml(m.name)}">${escapeHtml(m.name)}</option>`).join('');
+            });
+        }
+
+        function openEditMemberModal(id) {
+            const m = appState.members.find(x => x.id === id);
+            if (!m) return;
+            document.getElementById('modal-title').textContent = 'Modifier le chasseur';
+            document.getElementById('edit-member-id').value = m.id;
+            document.getElementById('edit-member-name').value = m.name;
+            document.getElementById('edit-member-role').value = m.role;
+            document.getElementById('edit-member-horse').value = m.horse;
+            document.getElementById('edit-member-weapon').value = m.weapon;
+            document.getElementById('edit-member-motto').value = m.motto || '';
+            setModalAvatarPreview(m.avatar || '');
+            document.getElementById('member-modal').classList.remove('hidden');
+        }
+
+        function openAddMemberModal() {
+            document.getElementById('modal-title').textContent = 'Assermenter un nouveau chasseur';
+            document.getElementById('edit-member-id').value = '';
+            document.getElementById('edit-member-name').value = '';
+            document.getElementById('edit-member-role').value = 'U.S. Marshal Adjoint • Chasseur de Primes';
+            document.getElementById('edit-member-horse').value = 'Mustang';
+            document.getElementById('edit-member-weapon').value = 'Revolver Navy & Carabine Lancaster';
+            document.getElementById('edit-member-motto').value = 'Prêt à chevaucher au nom de la loi.';
+            setModalAvatarPreview('');
+            document.getElementById('member-modal').classList.remove('hidden');
+        }
+
+        function closeMemberModal() {
+            document.getElementById('member-modal').classList.add('hidden');
+        }
+
+        function openOathModal() {
+            document.getElementById('oath-member-name').value = '';
+            document.getElementById('oath-member-specialty').selectedIndex = 0;
+            document.getElementById('oath-member-horse').value = '';
+            document.getElementById('oath-member-weapon').value = '';
+            document.getElementById('oath-member-motto').value = '';
+            document.getElementById('oath-pledge-check').checked = false;
+            clearOathAvatar();
+            document.getElementById('oath-modal').classList.remove('hidden');
+        }
+
+        function closeOathModal() {
+            document.getElementById('oath-modal').classList.add('hidden');
+        }
+
+        function setOathAvatarPreview(dataUrl) {
+            const preview = document.getElementById('oath-avatar-preview');
+            const placeholder = document.getElementById('oath-avatar-placeholder');
+            const clearBtn = document.getElementById('oath-avatar-clear');
+            const hiddenInput = document.getElementById('oath-avatar-data');
+            if (hiddenInput) hiddenInput.value = dataUrl || '';
+            if (dataUrl) {
+                if (preview) {
+                    preview.src = dataUrl;
+                    preview.classList.remove('hidden');
+                }
+                if (placeholder) placeholder.classList.add('hidden');
+                if (clearBtn) clearBtn.classList.remove('hidden');
+            } else {
+                if (preview) {
+                    preview.src = '';
+                    preview.classList.add('hidden');
+                }
+                if (placeholder) placeholder.classList.remove('hidden');
+                if (clearBtn) clearBtn.classList.add('hidden');
+            }
+        }
+
+        function handleOathAvatarSelect(event) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                compressMemberAvatar(e.target.result, function (bwUrl) {
+                    setOathAvatarPreview(bwUrl);
+                });
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearOathAvatar() {
+            setOathAvatarPreview('');
+        }
+
+        function submitOathForm(event) {
+            event.preventDefault();
+            const name = document.getElementById('oath-member-name').value.trim();
+            const specialty = document.getElementById('oath-member-specialty').value;
+            const horse = document.getElementById('oath-member-horse').value.trim();
+            const weapon = document.getElementById('oath-member-weapon').value.trim();
+            const motto = document.getElementById('oath-member-motto').value.trim();
+            const avatarData = document.getElementById('oath-avatar-data').value;
+            if (!name || !horse || !weapon) return;
+
+            appState.members.push({
+                id: Date.now(),
+                name: name,
+                role: 'U.S. Marshal Adjoint • ' + specialty,
+                horse: horse,
+                weapon: weapon,
+                motto: motto || 'Assermenté au service de la loi.',
+                avatar: avatarData || ''
+            });
+
+            appState.logs.unshift({
+                id: Date.now() + 1,
+                title: `Assermentation de ${name}`,
+                author: 'Marshal Randall',
+                date: '1899',
+                body: `${name} a prêté serment en tant qu'U.S. Marshal Adjoint (${specialty}) avec sa monture ${horse}.`
+            });
+
+            saveState();
+            renderAll();
+            closeOathModal();
+            showToast(`Serment enregistré ! Bienvenue à ${name} dans le détachement.`);
+        }
+
+        function saveMemberForm(event) {
+            event.preventDefault();
+            const idVal = document.getElementById('edit-member-id').value;
+            let roleVal = document.getElementById('edit-member-role').value.trim();
+            const isLeader = idVal && appState.members.length > 0 && appState.members[0].id === Number(idVal);
+            if (!isLeader && roleVal && !roleVal.toLowerCase().includes('u.s. marshal adjoint')) {
+                roleVal = 'U.S. Marshal Adjoint • ' + roleVal;
+            }
+            const avatarData = document.getElementById('edit-member-avatar-data').value;
+            const payload = {
+                name: document.getElementById('edit-member-name').value.trim(),
+                role: roleVal,
+                horse: document.getElementById('edit-member-horse').value.trim(),
+                weapon: document.getElementById('edit-member-weapon').value.trim(),
+                motto: document.getElementById('edit-member-motto').value.trim(),
+                avatar: avatarData || ''
+            };
+            if (idVal) {
+                const idx = appState.members.findIndex(x => x.id === Number(idVal));
+                if (idx !== -1) appState.members[idx] = { ...appState.members[idx], ...payload };
+            } else {
+                appState.members.push({ id: Date.now(), ...payload });
+            }
+            saveState();
+            renderMembers();
+            closeMemberModal();
+            showToast('Registre des effectifs mis à jour !');
+        }
+
+        function renderBounties() {
+            const list = document.getElementById('bounties-list');
+            if (!list) return;
+            list.innerHTML = appState.bounties.map(b => `
+                <div class="card-parchment rounded-xl p-4 flex items-center justify-between gap-3">
+                    <div>
+                        <span class="inline-block px-2 py-0.5 rounded bg-red-900/15 text-red-950 text-[10px] font-bold uppercase tracking-wider mb-1">
+                            ${escapeHtml(b.status)}
+                        </span>
+                        <h4 class="font-western text-xl text-stone-950">${escapeHtml(b.target)}</h4>
+                        <p class="text-xs text-stone-700"><i class="fa-solid fa-location-dot text-amber-900 mr-1"></i> ${escapeHtml(b.region)}</p>
+                    </div>
+                    <button type="button" onclick="removeBounty(${b.id})" title="Clôturer le contrat" class="px-3 py-1.5 rounded-lg bg-emerald-900/15 hover:bg-emerald-900/25 text-emerald-950 text-xs font-bold cursor-pointer">
+                        <i class="fa-solid fa-check mr-1"></i> Capturé
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function addBountyContract(event) {
+            event.preventDefault();
+            const target = document.getElementById('bounty-target').value.trim();
+            const region = document.getElementById('bounty-region').value.trim();
+            const status = document.getElementById('bounty-status').value;
+            if (!target || !region) return;
+            appState.bounties.unshift({ id: Date.now(), target, region, status });
+            saveState();
+            renderBounties();
+            event.target.reset();
+            showToast('Nouvel avis de recherche épinglé !');
+        }
+
+        function removeBounty(id) {
+            appState.bounties = appState.bounties.filter(b => b.id !== id);
+            saveState();
+            renderBounties();
+            showToast('Prime encaissée et archivée !');
+        }
+
+        function renderLogs() {
+            const list = document.getElementById('logs-list');
+            if (!list) return;
+            list.innerHTML = appState.logs.map(l => `
+                <article class="card-parchment rounded-xl p-4 space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h4 class="font-western text-lg sm:text-xl text-stone-950">${escapeHtml(l.title)}</h4>
+                        <span class="text-[11px] font-semibold text-amber-950">${escapeHtml(l.author)} • ${escapeHtml(l.date)}</span>
+                    </div>
+                    <p class="text-sm text-stone-800 leading-relaxed">${escapeHtml(l.body)}</p>
+                </article>
+            `).join('');
+        }
+
+        function addLogEntry(event) {
+            event.preventDefault();
+            const title = document.getElementById('log-title').value.trim();
+            const author = document.getElementById('log-author').value.trim();
+            const body = document.getElementById('log-body').value.trim();
+            if (!title || !body) return;
+            appState.logs.unshift({ id: Date.now(), title, author: author || 'Marshal Randall', date: '1899', body });
+            saveState();
+            renderLogs();
+            event.target.reset();
+            document.getElementById('log-author').value = 'Marshal Randall';
+            showToast('Rapport consigné au journal de bord !');
+        }
+
+        function setForumCategoryFilter(cat) {
+            activeForumCategory = cat;
+            document.querySelectorAll('.forum-cat-btn').forEach(btn => {
+                const active = btn.getAttribute('data-cat') === cat;
+                btn.className = active
+                    ? 'forum-cat-btn px-3 py-1.5 rounded-lg bg-stone-950 text-amber-100 text-xs font-bold uppercase tracking-wider cursor-pointer'
+                    : 'forum-cat-btn px-3 py-1.5 rounded-lg bg-stone-900/10 hover:bg-stone-900/20 text-stone-900 text-xs font-bold uppercase tracking-wider cursor-pointer';
+            });
+            renderForum();
+        }
+
+        function renderForum() {
+            const container = document.getElementById('forum-topics-list');
+            if (!container) return;
+            if (!isMarshalForumUnlocked) {
+                container.innerHTML = '';
+                return;
+            }
+            const topics = (appState.forumTopics || []).filter(t => activeForumCategory === 'Toutes' || t.category === activeForumCategory);
+            container.innerHTML = topics.map(t => {
+                const isOpen = openForumTopicId === t.id;
+                return `
+                    <article class="card-parchment rounded-xl p-4 sm:p-5 space-y-3">
+                        <div class="flex flex-wrap items-start justify-between gap-2 cursor-pointer" onclick="toggleForumTopic(${t.id})">
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="px-2 py-0.5 rounded bg-amber-950/10 text-amber-950 text-[10px] font-bold uppercase">${escapeHtml(t.category)}</span>
+                                    <span class="text-xs text-stone-700">Par <strong>${escapeHtml(t.author)}</strong></span>
+                                </div>
+                                <h4 class="font-western text-xl text-stone-950">${escapeHtml(t.title)}</h4>
+                            </div>
+                            <span class="text-xs font-bold text-amber-950">
+                                <i class="fa-solid fa-comment-dots mr-1"></i> ${(t.replies || []).length} réponse(s)
+                            </span>
+                        </div>
+                        <p class="text-sm text-stone-800 leading-relaxed">${escapeHtml(t.body)}</p>
+                        ${isOpen ? `
+                            <div class="pt-3 border-t ink-border space-y-2.5">
+                                ${(t.replies || []).map(r => `
+                                    <div class="pl-3 border-l-2 border-amber-900/40 text-xs space-y-0.5">
+                                        <p class="font-bold text-stone-900">${escapeHtml(r.author)} <span class="font-normal text-stone-600">• ${escapeHtml(r.date || '1899')}</span></p>
+                                        <p class="text-stone-800">${escapeHtml(r.body)}</p>
+                                    </div>
+                                `).join('')}
+                                <form onsubmit="addForumReply(event, ${t.id})" class="flex flex-col sm:flex-row gap-2 pt-2">
+                                    <select id="reply-author-${t.id}" class="px-2.5 py-1.5 rounded-lg bg-white border border-stone-400 text-xs">
+                                        ${appState.members.map(m => `<option value="${escapeHtml(m.name)}">${escapeHtml(m.name)}</option>`).join('')}
+                                    </select>
+                                    <input id="reply-body-${t.id}" type="text" required placeholder="Votre réponse..." class="flex-1 px-3 py-1.5 rounded-lg bg-white border border-stone-400 text-xs" />
+                                    <button type="submit" class="px-3 py-1.5 rounded-lg bg-stone-950 text-amber-100 text-xs font-bold uppercase cursor-pointer">Répondre</button>
+                                </form>
+                            </div>
+                        ` : ''}
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function toggleForumTopic(id) {
+            openForumTopicId = openForumTopicId === id ? null : id;
+            renderForum();
+        }
+
+        function addForumTopic(event) {
+            event.preventDefault();
+            const title = document.getElementById('forum-topic-title').value.trim();
+            const category = document.getElementById('forum-topic-category').value;
+            const author = document.getElementById('forum-topic-author').value;
+            const body = document.getElementById('forum-topic-body').value.trim();
+            if (!title || !body) return;
+            const newId = Date.now();
+            appState.forumTopics.unshift({ id: newId, title, category, author, date: '1899', pinned: false, body, replies: [] });
+            openForumTopicId = newId;
+            saveState();
+            renderForum();
+            event.target.reset();
+            showToast('Sujet publié sur le forum du détachement !');
+        }
+
+        function addForumReply(event, topicId) {
+            event.preventDefault();
+            const authorEl = document.getElementById('reply-author-' + topicId);
+            const bodyEl = document.getElementById('reply-body-' + topicId);
+            const body = bodyEl ? bodyEl.value.trim() : '';
+            if (!body) return;
+            const topic = appState.forumTopics.find(t => t.id === topicId);
+            if (topic) {
+                topic.replies = topic.replies || [];
+                topic.replies.push({ id: Date.now(), author: authorEl ? authorEl.value : 'Marshal Randall', date: '1899', body });
+                saveState();
+                renderForum();
+                showToast('Réponse ajoutée !');
+            }
+        }
+
+        function confirmResetData() {
+            const lockedBadge = getLockedBadgePhoto();
+            appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            saveState();
+            if (lockedBadge) lockBadgeImageUrl(lockedBadge);
+            renderAll();
+            showToast('Textes réinitialisés (étoile conservée).');
+        }
+
+        function renderAll() {
+            const quoteEl = document.getElementById('header-quote');
+            if (quoteEl) {
+                quoteEl.textContent = DEFAULT_QUOTES[(appState.quoteIndex || 0) % DEFAULT_QUOTES.length];
+            }
+            renderMembers();
+            renderBounties();
+            renderLogs();
+            syncForumAccessUI();
+            renderForum();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            restorePageSnapshotIfNeeded();
+            const pathInput = document.getElementById('local-badge-path-input');
+            if (pathInput) pathInput.value = getSavedLocalBadgeRelativePath();
+            renderAll();
+            syncSubtitleWidthToTitle();
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(syncSubtitleWidthToTitle);
+            }
+            initPortraitPhoto();
+            initUncleSamPhoto();
+            initOfficePhoto();
+            initSecondMarshalBadge();
+            loadRandomBottomBanner();
+            const savedPhoto = getLockedBadgePhoto();
+            if (savedPhoto) {
+                applySavedBadgePhoto(savedPhoto);
+                cleanAlreadyLockedBadgeIfNeeded(savedPhoto);
+                saveBadgeToIndexedDB(savedPhoto);
+            } else {
+                loadBadgeFromIndexedDB((idbPhoto) => {
+                    if (idbPhoto && idbPhoto.startsWith('data:image/')) {
+                        lockBadgeImageUrl(idbPhoto);
+                        cleanAlreadyLockedBadgeIfNeeded(idbPhoto);
+                    } else {
+                        renderDefaultMarshalBadge();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
